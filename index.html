@@ -439,6 +439,65 @@
     .trust div+div{border-left:0;border-top:1px solid var(--line)}
     .trust div{padding:22px 22px}
   }
+
+  /* ---------- business system (ERP/HRMS/CRM/BIS) ---------- */
+  .sys-band{background:var(--ink);color:#fff}
+  .sys-band section{padding:76px 0}
+  .sys-head{max-width:760px}
+  .sys-head .eyebrow{color:#2ee59d}
+  .sys-head h2{font-size:clamp(30px,4vw,44px);margin-top:14px}
+  .sys-head p{color:#b9c6da;font-size:17.5px;margin:16px 0 0}
+  .demo-tag{display:inline-block;margin-top:18px;background:rgba(245,166,35,.16);border:1px solid rgba(245,166,35,.55);color:#ffc95e;font-size:12.5px;font-weight:800;letter-spacing:.12em;padding:6px 14px;border-radius:999px}
+  .sys-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start;margin-top:44px}
+  .sys-mods{display:grid;gap:14px}
+  .sys-mod{display:flex;gap:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:20px 22px}
+  .sys-mod .tag{flex:none;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;padding:6px 11px;border-radius:8px;background:var(--green);color:#fff}
+  .sys-mod:nth-child(2) .tag{background:#2563eb}.sys-mod:nth-child(3) .tag{background:#7c3aed}.sys-mod:nth-child(4) .tag{background:#d97706}
+  .sys-mod h3{font-size:18px}
+  .sys-mod p{margin:5px 0 0;color:#b9c6da;font-size:15px;line-height:1.6}
+  .sys-note{margin-top:20px;color:#8fa3bf;font-size:14.5px;line-height:1.65}
+  .sys-cta{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .sys-cta .price-note{color:#dbe4f2;font-weight:700;font-size:15px}
+  .dash{background:#f7f9f7;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--shadow-lg)}
+  .dash-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .dash-top b{font-size:19px;display:block;line-height:1.25}
+  .dash-top small{color:var(--muted);font-weight:600}
+  .dash .demo-tag{margin-top:2px;background:#fdf0d7;border-color:#f0d49a;color:#9a6a12}
+  .dash-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+  .dash-tabs span{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 8px;text-align:center;font-weight:800;font-size:14px}
+  .dash-tabs span.on{background:#0b4d33;border-color:#0b4d33;color:#fff}
+  .dash-tabs small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .dash-tabs span.on small{color:#a7d8c2}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .kpi small{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .kpi b{display:block;font-size:27px;letter-spacing:-.02em;line-height:1.2;margin-top:3px}
+  .kpi span{font-size:13.5px;font-weight:600;color:var(--body)}
+  .kpi .up{color:var(--green-dark)} .kpi .warn{color:#c2410c}
+  .chart{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+  .chart h4{margin:0;font-size:16px}
+  .chart p{margin:3px 0 14px;color:var(--body);font-size:13.5px}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:118px}
+  .bars figure{flex:1;margin:0;text-align:center}
+  .bars i{display:block;background:#0b7a4b;border-radius:7px 7px 3px 3px;margin:0 auto;width:100%}
+  .bars figure.hot i{background:#ea7a28}
+  .bars figcaption{font-size:11px;font-weight:700;color:var(--muted);margin-top:7px}
+  .bars b{display:block;font-size:11px;margin-bottom:5px}
+  .alerts{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:12px}
+  .alerts h4{margin:0 0 10px;font-size:16px}
+  .alerts ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--body)}
+  .alerts li{display:flex;gap:10px;align-items:flex-start}
+  .alerts i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--green)}
+  .alerts li.r i{background:#dc2626}.alerts li.o i{background:#ea7a28}
+  .alerts b{color:var(--ink)}
+  .sys-feats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  .sys-feat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:24px}
+  .sys-feat h3{font-size:17px}
+  .sys-feat h3 span{color:#2ee59d}
+  .sys-feat ul{margin:14px 0 0;padding-left:18px;color:#b9c6da;font-size:14.5px;line-height:1.9}
+  @media(max-width:900px){.sys-grid{grid-template-columns:1fr}.sys-feats{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.sys-band section{padding:56px 0}.dash{padding:18px}.dash-tabs{grid-template-columns:1fr 1fr}.kpi b{font-size:23px}.sys-feats{grid-template-columns:1fr}.bars{gap:6px}}
+
 </style>
 </head>
 <body>
@@ -731,13 +790,90 @@
           <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22800%22%20height%3D%22475%22%20viewBox%3D%220%200%20800%20475%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%230b1f3a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230e5c46%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%22800%22%20height%3D%22475%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Ccircle%20cx%3D%22700%22%20cy%3D%2260%22%20r%3D%22150%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.06%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%22430%22%20r%3D%22120%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.05%22/%3E%0A%3Crect%20x%3D%2290%22%20y%3D%2270%22%20width%3D%22620%22%20height%3D%22335%22%20rx%3D%2222%22%20fill%3D%22%23ffffff%22/%3E%0A%3Crect%20x%3D%2290%22%20y%3D%2270%22%20width%3D%22620%22%20height%3D%2252%22%20rx%3D%2222%22%20fill%3D%22%2310243e%22/%3E%0A%3Ccircle%20cx%3D%22122%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%232ee59d%22/%3E%3Ccircle%20cx%3D%22148%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%23f5c542%22/%3E%3Ccircle%20cx%3D%22174%22%20cy%3D%2296%22%20r%3D%227%22%20fill%3D%22%23ff7a7a%22/%3E%0A%3Crect%20x%3D%22120%22%20y%3D%22148%22%20width%3D%22150%22%20height%3D%22104%22%20rx%3D%2214%22%20fill%3D%22%23e8f6f0%22/%3E%0A%3Crect%20x%3D%22292%22%20y%3D%22148%22%20width%3D%22150%22%20height%3D%22104%22%20rx%3D%2214%22%20fill%3D%22%23eaf0fb%22/%3E%0A%3Crect%20x%3D%22464%22%20y%3D%22148%22%20width%3D%22216%22%20height%3D%22104%22%20rx%3D%2214%22%20fill%3D%22%23fdf3e0%22/%3E%0A%3Cpolyline%20points%3D%22492%2C226%20540%2C196%20578%2C210%20626%2C168%20660%2C182%22%20fill%3D%22none%22%20stroke%3D%22%230e9f6e%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%0A%3Crect%20x%3D%22140%22%20y%3D%22170%22%20width%3D%2284%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%230e9f6e%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22198%22%20width%3D%22110%22%20height%3D%2211%22%20rx%3D%225%22%20fill%3D%22%23b9d8ca%22/%3E%3Crect%20x%3D%22140%22%20y%3D%22218%22%20width%3D%2292%22%20height%3D%2211%22%20rx%3D%225%22%20fill%3D%22%23b9d8ca%22/%3E%0A%3Ccircle%20cx%3D%22332%22%20cy%3D%22186%22%20r%3D%2217%22%20fill%3D%22%23315fa8%22/%3E%3Ccircle%20cx%3D%22378%22%20cy%3D%22186%22%20r%3D%2217%22%20fill%3D%22%237aa2d6%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22214%22%20r%3D%2217%22%20fill%3D%22%230e9f6e%22/%3E%0A%3Crect%20x%3D%22120%22%20y%3D%22278%22%20width%3D%22340%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23dbe4f2%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22310%22%20width%3D%22280%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e6edf7%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22342%22%20width%3D%22310%22%20height%3D%2216%22%20rx%3D%228%22%20fill%3D%22%23e6edf7%22/%3E%0A%3Cg%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2221%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3E%0A%3Crect%20x%3D%22492%22%20y%3D%22282%22%20width%3D%2284%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%230e9f6e%22/%3E%3Ctext%20x%3D%22534%22%20y%3D%22309%22%20fill%3D%22%23ffffff%22%3EERP%3C/text%3E%0A%3Crect%20x%3D%22588%22%20y%3D%22282%22%20width%3D%2292%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23315fa8%22/%3E%3Ctext%20x%3D%22634%22%20y%3D%22309%22%20fill%3D%22%23ffffff%22%3EHRMS%3C/text%3E%0A%3Crect%20x%3D%22492%22%20y%3D%22336%22%20width%3D%2284%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%2310243e%22/%3E%3Ctext%20x%3D%22534%22%20y%3D%22363%22%20fill%3D%22%23ffffff%22%3ECRM%3C/text%3E%0A%3Crect%20x%3D%22588%22%20y%3D%22336%22%20width%3D%2292%22%20height%3D%2240%22%20rx%3D%2220%22%20fill%3D%22%23c98a12%22/%3E%3Ctext%20x%3D%22634%22%20y%3D%22363%22%20fill%3D%22%23ffffff%22%3EBIS%3C/text%3E%0A%3C/g%3E%3C/svg%3E" alt="Business software dashboard for ERP, HRMS, CRM and BIS" loading="lazy" />
           <div class="svc-body">
             <h3>ERP, HRMS, CRM &amp; BIS Systems</h3>
-            <p>Complete business software for your company — ERP for daily operations, HRMS for staff and payroll, CRM for customers and sales, and BIS for reports and smart decisions.</p>
+            <p>Complete business software for your company — ERP for daily operations, HRMS for staff and payroll, CRM for customers and sales, and BIS for reports and smart decisions. <a href="#business-system" style="color:var(--green-dark);font-weight:800;text-decoration:none">See the demo ↓</a></p>
             <div class="svc-foot">
               <span class="price">Quotation<small>Ask on WhatsApp</small></span>
               <a class="order" href="https://wa.me/971543102574?text=Assalamualaikum%2C%20please%20send%20a%20quotation%20for%20ERP%2C%20HRMS%2C%20CRM%20%26%20BIS%20software%20for%20my%20business." target="_blank" rel="noopener">Ask →</a>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="sys-band">
+  <div class="wrap">
+    <section id="business-system">
+      <div class="sys-head">
+        <span class="eyebrow">ERP · HRMS · CRM · BIS</span>
+        <h2>Your whole business, one screen.</h2>
+        <p>Sale, stock, staff, customers and udhar khata — no register, no calculator, no guessing. The owner sees the full day in one look, and the system itself warns where the problem is.</p>
+        <span class="demo-tag">DEMO · SAMPLE DATA</span>
+      </div>
+
+      <div class="sys-grid">
+        <div>
+          <div class="sys-mods">
+            <div class="sys-mod"><span class="tag">CRM</span><div><h3>Customers, handled</h3><p>Every enquiry written down, follow-up reminder on the right day — no customer is ever forgotten.</p></div></div>
+            <div class="sys-mod"><span class="tag">HRMS</span><div><h3>Staff &amp; salary</h3><p>Attendance in one tap. At month end, salary and payslips are ready by themselves.</p></div></div>
+            <div class="sys-mod"><span class="tag">ERP</span><div><h3>Sale, stock &amp; khata</h3><p>Every order recorded, stock alert before it finishes, and the udhar khata always clear.</p></div></div>
+            <div class="sys-mod"><span class="tag">BIS</span><div><h3>Reports that decide</h3><p>Which item sells most, which day is biggest, where money is wasted — decisions by numbers, not guesswork.</p></div></div>
+          </div>
+          <p class="sys-note">The numbers on this demo are sample data. In your system, your own business numbers will show. We start with one small part first — the one causing you the most trouble, usually the udhar khata or attendance — then grow it step by step.</p>
+          <div class="sys-cta">
+            <a class="btn btn-green" href="https://wa.me/971543102574?text=Assalamualaikum%2C%20please%20send%20a%20quotation%20for%20ERP%2C%20HRMS%2C%20CRM%20%26%20BIS%20software%20for%20my%20business." target="_blank" rel="noopener">Ask on WhatsApp</a>
+            <span class="price-note">Quotation — price depends on your business size</span>
+          </div>
+        </div>
+
+        <div class="dash" aria-label="Sample owner dashboard">
+          <div class="dash-top">
+            <div><b>Owner Dashboard</b><small>Sample Restaurant · Mussafah, Abu Dhabi</small></div>
+            <span class="demo-tag">DEMO · SAMPLE DATA</span>
+          </div>
+          <div class="dash-tabs">
+            <span class="on">Dashboard<small>Full business, one look</small></span>
+            <span>CRM<small>Customers</small></span>
+            <span>HRMS<small>Staff &amp; salary</small></span>
+            <span>ERP<small>Sale · stock · khata</small></span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><small>Today's Sale</small><b>AED 4,850</b><span class="up">▲ 12% vs last week</span></div>
+            <div class="kpi"><small>Udhar Baaki</small><b>AED 1,240</b><span class="warn">6 customers · oldest 9 days</span></div>
+            <div class="kpi"><small>Staff Present</small><b>11 / 13</b><span class="warn">1 late · 2 absent</span></div>
+            <div class="kpi"><small>Follow-ups Today</small><b>4</b><span class="up">2 catering enquiries waiting</span></div>
+          </div>
+          <div class="chart">
+            <h4>Last 7 Days Sale</h4>
+            <p>Friday is the biggest day — keep extra staff on the weekend.</p>
+            <div class="bars">
+              <figure><b>4,320</b><i style="height:62px"></i><figcaption>Tue</figcaption></figure>
+              <figure><b>4,610</b><i style="height:66px"></i><figcaption>Wed</figcaption></figure>
+              <figure><b>5,240</b><i style="height:75px"></i><figcaption>Thu</figcaption></figure>
+              <figure class="hot"><b>6,980</b><i style="height:100px"></i><figcaption>Fri</figcaption></figure>
+              <figure><b>6,340</b><i style="height:91px"></i><figcaption>Sat</figcaption></figure>
+              <figure><b>5,710</b><i style="height:82px"></i><figcaption>Sun</figcaption></figure>
+              <figure><b>4,850</b><i style="height:70px"></i><figcaption>Today</figcaption></figure>
+            </div>
+          </div>
+          <div class="alerts">
+            <h4>Needs Attention Today</h4>
+            <ul>
+              <li class="r"><i></i><span><b>Chicken stock only 8 kg left</b> — order today for tomorrow.</span></li>
+              <li class="o"><i></i><span><b>2 catering enquiries</b> still unanswered. Fast reply = deal confirmed.</span></li>
+              <li class="o"><i></i><span><b>AED 1,240 udhar pending</b> — one customer, 9 days old.</span></li>
+              <li><i></i><span><b>Chicken Biryani is this week's No. 1</b> — 142 plates sold.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="sys-feats">
+        <div class="sys-feat"><h3><span>1 ·</span> CRM</h3><ul><li>Customer &amp; enquiry list</li><li>Follow-up reminders</li><li>Deal status: new → regular</li><li>Payment record</li></ul></div>
+        <div class="sys-feat"><h3><span>2 ·</span> HRMS</h3><ul><li>Employee record</li><li>Daily attendance</li><li>Leave approval</li><li>Salary &amp; payslips</li></ul></div>
+        <div class="sys-feat"><h3><span>3 ·</span> ERP</h3><ul><li>Orders &amp; daily sale</li><li>Stock with low-stock alert</li><li>Udhar khata, always clear</li><li>Wastage &amp; expenses</li></ul></div>
+        <div class="sys-feat"><h3><span>4 ·</span> BIS Reports</h3><ul><li>Best-selling items</li><li>Biggest days &amp; hours</li><li>Where money is wasted</li><li>Owner report, any time</li></ul></div>
       </div>
     </section>
   </div>
