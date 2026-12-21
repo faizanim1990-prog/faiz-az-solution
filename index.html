@@ -498,6 +498,26 @@
   @media(max-width:900px){.sys-grid{grid-template-columns:1fr}.sys-feats{grid-template-columns:1fr 1fr}}
   @media(max-width:560px){.sys-band section{padding:56px 0}.dash{padding:18px}.dash-tabs{grid-template-columns:1fr 1fr}.kpi b{font-size:23px}.sys-feats{grid-template-columns:1fr}.bars{gap:6px}}
 
+
+  button.sys-mod{width:100%;text-align:left;color:#fff;font:inherit;cursor:pointer;transition:.2s}
+  button.sys-mod:hover{border-color:rgba(46,229,157,.65)}
+  .sys-mod.active{border-color:#2ee59d;background:rgba(46,229,157,.13);box-shadow:0 0 0 1px #2ee59d inset}
+  .sys-mod .tap{margin-left:auto;align-self:center;color:#2ee59d;font-weight:800;font-size:13px;white-space:nowrap}
+  .dash-tabs{grid-template-columns:repeat(4,1fr)}
+  .dash-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;text-align:center;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
+  .dash-tabs button.on{background:#0b4d33;border-color:#0b4d33;color:#fff}
+  .dash-tabs button small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .dash-tabs button.on small{color:#a7d8c2}
+  .sys-detail{margin-top:26px;background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--shadow-lg)}
+  .sys-panel{display:none}.sys-panel.on{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  .sys-visual{background:linear-gradient(145deg,#0b4d33,#123a63);border-radius:16px;padding:22px;color:#fff;min-height:250px}
+  .sys-visual svg{width:100%;height:150px;display:block}
+  .sys-visual b{font-size:19px}.sys-visual p{color:#cfe6da;margin:6px 0 0;line-height:1.55}
+  .sys-panel h3{font-size:26px;margin:0 0 8px}.sys-panel .lead{color:var(--body);line-height:1.65;margin:0}
+  .sys-panel ul{margin:16px 0;padding:0;list-style:none;display:grid;gap:10px}
+  .sys-panel li{background:#f2f7f3;border:1px solid #dcebe1;border-radius:10px;padding:11px 14px;font-weight:650}
+  .sys-panel .example{background:#fff7e8;border:1px solid #f0d49a;border-radius:10px;padding:12px 14px;line-height:1.55}
+  @media(max-width:760px){.sys-panel.on{grid-template-columns:1fr}.sys-detail{padding:18px}.dash-tabs{gap:6px}.dash-tabs button{font-size:11.5px;padding:9px 2px}.dash-tabs button small{display:none}.sys-mod .tap{display:none}}
 </style>
 </head>
 <body>
@@ -815,10 +835,10 @@
       <div class="sys-grid">
         <div>
           <div class="sys-mods">
-            <div class="sys-mod"><span class="tag">CRM</span><div><h3>Customers, handled</h3><p>Every enquiry written down, follow-up reminder on the right day — no customer is ever forgotten.</p></div></div>
-            <div class="sys-mod"><span class="tag">HRMS</span><div><h3>Staff &amp; salary</h3><p>Attendance in one tap. At month end, salary and payslips are ready by themselves.</p></div></div>
-            <div class="sys-mod"><span class="tag">ERP</span><div><h3>Sale, stock &amp; khata</h3><p>Every order recorded, stock alert before it finishes, and the udhar khata always clear.</p></div></div>
-            <div class="sys-mod"><span class="tag">BIS</span><div><h3>Reports that decide</h3><p>Which item sells most, which day is biggest, where money is wasted — decisions by numbers, not guesswork.</p></div></div>
+            <button type="button" class="sys-mod active" data-sys="crm" aria-pressed="true"><span class="tag">CRM</span><div><h3>Customers, handled</h3><p>Every enquiry written down, follow-up reminder on the right day — no customer is ever forgotten.</p></div><span class="tap">Detail ›</span></button>
+            <button type="button" class="sys-mod" data-sys="hrms" aria-pressed="false"><span class="tag">HRMS</span><div><h3>Staff &amp; salary</h3><p>Attendance in one tap. At month end, salary and payslips are ready by themselves.</p></div><span class="tap">Detail ›</span></button>
+            <button type="button" class="sys-mod" data-sys="erp" aria-pressed="false"><span class="tag">ERP</span><div><h3>Sale, stock &amp; khata</h3><p>Every order recorded, stock alert before it finishes, and the udhar khata always clear.</p></div><span class="tap">Detail ›</span></button>
+            <button type="button" class="sys-mod" data-sys="bis" aria-pressed="false"><span class="tag">BIS</span><div><h3>Reports that decide</h3><p>Which item sells most, which day is biggest, where money is wasted — decisions by numbers, not guesswork.</p></div><span class="tap">Detail ›</span></button>
           </div>
           <p class="sys-note">The numbers on this demo are sample data. In your system, your own business numbers will show. We start with one small part first — the one causing you the most trouble, usually the udhar khata or attendance — then grow it step by step.</p>
           <div class="sys-cta">
@@ -832,12 +852,13 @@
             <div><b>Owner Dashboard</b><small>Sample Restaurant · Mussafah, Abu Dhabi</small></div>
             <span class="demo-tag">DEMO · SAMPLE DATA</span>
           </div>
-          <div class="dash-tabs">
-            <span class="on">Dashboard<small>Full business, one look</small></span>
-            <span>CRM<small>Customers</small></span>
-            <span>HRMS<small>Staff &amp; salary</small></span>
-            <span>ERP<small>Sale · stock · khata</small></span>
+          <div class="dash-tabs" role="tablist" aria-label="Business system modules">
+            <button type="button" class="on" data-sys="crm">CRM<small>Customers</small></button>
+            <button type="button" data-sys="hrms">HRMS<small>Staff &amp; salary</small></button>
+            <button type="button" data-sys="erp">ERP<small>Sale · stock</small></button>
+            <button type="button" data-sys="bis">BIS<small>Reports</small></button>
           </div>
+          <p style="margin:-8px 0 14px;color:var(--muted);font-size:13px;font-weight:700">Tap CRM, HRMS, ERP or BIS — detail opens below ↓</p>
           <div class="kpis">
             <div class="kpi"><small>Today's Sale</small><b>AED 4,850</b><span class="up">▲ 12% vs last week</span></div>
             <div class="kpi"><small>Udhar Baaki</small><b>AED 1,240</b><span class="warn">6 customers · oldest 9 days</span></div>
@@ -867,6 +888,13 @@
             </ul>
           </div>
         </div>
+      </div>
+
+      <div class="sys-detail" id="sys-detail" aria-live="polite">
+        <article class="sys-panel on" data-panel="crm"><div class="sys-visual"><svg viewBox="0 0 320 155" role="img" aria-label="CRM system illustration"><circle cx="90" cy="55" r="28" fill="#2ee59d"/><circle cx="160" cy="55" r="28" fill="#ffc95e"/><circle cx="230" cy="55" r="28" fill="#7dd3fc"/><rect x="55" y="100" width="210" height="14" rx="7" fill="#ffffff" opacity=".85"/><rect x="85" y="126" width="150" height="14" rx="7" fill="#ffffff" opacity=".55"/></svg><b>CRM Screen</b><p>Sample view — your system will show your own business data.</p></div><div><h3>CRM — Customers, handled</h3><p class="lead">Every customer and enquiry in one list, so no deal is lost because someone forgot to reply.</p><ul><li>✓ Customer & enquiry list with phone number</li><li>✓ Follow-up reminder on the right day</li><li>✓ Deal status: new → confirmed → regular</li><li>✓ Payment and udhar record per customer</li></ul><div class="example"><b>Example:</b> Sample: 2 catering enquiries are waiting today. The system reminds you before the customer goes to another restaurant.</div></div></article>
+        <article class="sys-panel" data-panel="hrms"><div class="sys-visual"><svg viewBox="0 0 320 155" role="img" aria-label="HRMS system illustration"><rect x="65" y="25" width="190" height="115" rx="14" fill="#fff"/><rect x="65" y="25" width="190" height="30" rx="14" fill="#ffc95e"/><circle cx="105" cy="82" r="13" fill="#0b7a4b"/><circle cx="160" cy="82" r="13" fill="#0b7a4b"/><circle cx="215" cy="82" r="13" fill="#ea7a28"/><rect x="88" y="112" width="145" height="12" rx="6" fill="#cbd5e1"/></svg><b>HRMS Screen</b><p>Sample view — your system will show your own business data.</p></div><div><h3>HRMS — Staff & salary</h3><p class="lead">Attendance, leave and salary without register and calculator.</p><ul><li>✓ Employee record in one place</li><li>✓ Daily attendance in one tap</li><li>✓ Leave approval and late/absent record</li><li>✓ Salary and payslips ready at month end</li></ul><div class="example"><b>Example:</b> Sample: 11 of 13 staff present, 1 late, 2 absent. Month-end salary is calculated from the same attendance.</div></div></article>
+        <article class="sys-panel" data-panel="erp"><div class="sys-visual"><svg viewBox="0 0 320 155" role="img" aria-label="ERP system illustration"><rect x="55" y="70" width="70" height="70" rx="10" fill="#2ee59d"/><rect x="135" y="45" width="70" height="95" rx="10" fill="#ffc95e"/><rect x="215" y="85" width="60" height="55" rx="10" fill="#7dd3fc"/><path d="M55 55 L140 30 L205 42 L275 18" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg><b>ERP Screen</b><p>Sample view — your system will show your own business data.</p></div><div><h3>ERP — Sale, stock & khata</h3><p class="lead">Daily orders, stock and expenses recorded as they happen.</p><ul><li>✓ Orders and daily sale record</li><li>✓ Stock with low-stock alert</li><li>✓ Udhar khata always clear</li><li>✓ Wastage and expense record</li></ul><div class="example"><b>Example:</b> Sample: chicken stock is only 8 kg. The system warns you today, before tomorrow’s orders stop.</div></div></article>
+        <article class="sys-panel" data-panel="bis"><div class="sys-visual"><svg viewBox="0 0 320 155" role="img" aria-label="BIS system illustration"><rect x="60" y="85" width="38" height="55" rx="7" fill="#2ee59d"/><rect x="115" y="60" width="38" height="80" rx="7" fill="#ffc95e"/><rect x="170" y="35" width="38" height="105" rx="7" fill="#ea7a28"/><rect x="225" y="70" width="38" height="70" rx="7" fill="#7dd3fc"/><path d="M55 70 L135 45 L190 25 L270 40" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></svg><b>BIS Screen</b><p>Sample view — your system will show your own business data.</p></div><div><h3>BIS — Reports that decide</h3><p class="lead">Clear reports show where profit is coming from and where money is wasted.</p><ul><li>✓ Best-selling items and slow items</li><li>✓ Biggest days and busy hours</li><li>✓ Wastage, expense and udhar report</li><li>✓ Owner report any time, on mobile</li></ul><div class="example"><b>Example:</b> Sample: Friday sale AED 6,980 was the biggest day, and Chicken Biryani sold 142 plates this week.</div></div></article>
       </div>
 
       <div class="sys-feats">
@@ -1071,6 +1099,9 @@
   });
   show(0);
 })();
+</script>
+<script>
+document.querySelectorAll('[data-sys]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-sys');document.querySelectorAll('[data-sys]').forEach(function(b){var on=b.getAttribute('data-sys')===key;b.classList.toggle('active',on&&b.classList.contains('sys-mod'));b.classList.toggle('on',on&&b.parentElement.classList.contains('dash-tabs'));if(b.classList.contains('sys-mod'))b.setAttribute('aria-pressed',on);});document.querySelectorAll('[data-panel]').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-panel')===key);});document.getElementById('sys-detail').scrollIntoView({behavior:'smooth',block:'nearest'});});});
 </script>
 </body>
 </html>
