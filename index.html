@@ -505,12 +505,12 @@
   .sys-mod .tap{margin-left:auto;align-self:center;color:#2ee59d;font-weight:800;font-size:13px;white-space:nowrap}
   .dash-tabs{grid-template-columns:repeat(4,1fr)}
   .dash-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;text-align:center;font:inherit;font-weight:800;font-size:13px;color:var(--ink);cursor:pointer}
-  .dash-tabs button.on{background:#0b4d33;border-color:#0b4d33;color:#fff}
+  .dash-tabs button.on{background:#3a2417;border-color:#3a2417;color:#fff}
   .dash-tabs button small{display:block;font-weight:600;font-size:10.5px;color:var(--muted);margin-top:2px}
   .dash-tabs button.on small{color:#a7d8c2}
   .sys-detail{margin-top:26px;background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:var(--shadow-lg)}
   .sys-panel{display:none}.sys-panel.on{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-  .sys-visual{background:linear-gradient(145deg,#0b4d33,#123a63);border-radius:16px;padding:22px;color:#fff;min-height:250px}
+  .sys-visual{background:linear-gradient(145deg,#4a2e1c,#8a4a1c);border-radius:16px;padding:22px;color:#fff;min-height:250px}
   .sys-visual svg{width:100%;height:150px;display:block}
   .sys-visual b{font-size:19px}.sys-visual p{color:#cfe6da;margin:6px 0 0;line-height:1.55}
   .sys-panel h3{font-size:26px;margin:0 0 8px}.sys-panel .lead{color:var(--body);line-height:1.65;margin:0}
@@ -592,6 +592,56 @@ footer .brand-name{color:#f7f2ea}
 .footer-links a{color:#cbb99f}.footer-links a:hover{color:#e0a05c}
 .sticky-wa{background:var(--ink);color:#f7f2ea;border-radius:999px;box-shadow:0 16px 36px rgba(33,21,17,.35)}
 @media(max-width:760px){.wrap{padding:0 20px}.hero{padding:56px 0 64px;gap:40px}main section{padding:60px 0 4px}.stats.trust>div{border-right:none;border-bottom:1px solid var(--line);padding:22px 0}}
+
+/* fix 22Dec: readable ERP cards, chart label, warm contact/footer */
+.hl{color:var(--green-dark)}
+.sys-head .eyebrow{color:var(--green-dark)}
+.sys-head h2{color:var(--ink)}
+.sys-head p{color:var(--body)}
+button.sys-mod{background:#fffdf8;color:var(--ink);border:1px solid var(--line)}
+button.sys-mod h3{color:var(--ink)}
+button.sys-mod p{color:var(--body)}
+button.sys-mod .tap{color:var(--green-dark)}
+button.sys-mod.active{background:#3a2417;color:#f7f2ea;border-color:#3a2417;box-shadow:none}
+button.sys-mod.active h3{color:#fbf7ef}
+button.sys-mod.active p{color:#e9dcc8}
+button.sys-mod.active .tap{color:#e0a05c}
+.sys-mod .tag{background:var(--green-dark);color:#fff}
+.sys-mod:nth-child(2) .tag{background:#7c4a21}
+.sys-mod:nth-child(3) .tag{background:#5c3a24}
+.sys-mod:nth-child(4) .tag{background:#a86a1c}
+.sys-note{color:var(--body)}
+.sys-cta .price-note{color:var(--ink)}
+.sys-feat{background:#fffdf8;border:1px solid var(--line);border-radius:4px}
+.sys-feat h3{color:var(--ink)}
+.sys-feat h3 span{color:var(--green-dark)}
+.sys-feat ul{color:var(--body);font-weight:550}
+.chart p{margin-bottom:18px}
+.bars{height:auto;align-items:flex-end;padding-top:4px}
+.bars b{color:var(--ink);margin-bottom:6px;white-space:nowrap}
+.bars i{background:#7c5a3a}
+.bars figure.hot i{background:#c45a1e}
+.bars figcaption{color:var(--body)}
+.contact-panel{background:linear-gradient(155deg,#fff8ee,#f1ddc6);color:var(--ink);border:1px solid #e0c9a8;border-bottom:4px solid var(--green)}
+.contact-panel h2{color:var(--ink)}
+.contact-panel h2 .hl{color:var(--green-dark);font-style:italic}
+.contact-panel .sub{color:var(--body)}
+.contact-panel .arabic-light{color:var(--body)}
+.contact-line{background:rgba(255,255,255,.65);border:1px solid #e0c9a8;color:var(--ink)}
+a.contact-line:hover{border-color:var(--green)}
+.contact-line svg{fill:var(--green-dark)}
+.contact-line .k{color:var(--muted)}
+.contact-line .v{color:var(--ink)}
+.contact-panel .btn-green{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+.contact-panel .btn-green:hover{background:#7c3408;border-color:#7c3408;color:#fff}
+footer{background:linear-gradient(160deg,#4a2e1c,#33200f);color:#e9dcc8}
+footer .brand-name{color:#fbf7ef}
+footer .f-note{color:#d8c8b4}
+.footer-links a{color:#e9dcc8}
+.footer-links a:hover{color:#e0a05c}
+.sticky-wa{background:rgba(247,242,234,.97);border-radius:0;box-shadow:0 -8px 24px rgba(58,36,23,.14)}
+.sticky-wa a{background:var(--green-dark);border-radius:999px}
+@media(max-width:760px){.bars{gap:5px}.bars b{font-size:10px}}
 </style>
 </head>
 <body>
