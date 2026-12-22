@@ -672,6 +672,48 @@ header .brand-sub,footer .brand-sub{line-height:1.35;margin-top:1px}
   header .brand,footer .brand{gap:18px}
   header .brand-text,footer .brand-text{gap:4px}
 }
+
+/* fix 22Dec: text cards — zyada gap/padding, text chipka na lage */
+.stats.trust{gap:20px;border:none;background:transparent;box-shadow:none;overflow:visible}
+.stats.trust>div{background:#fffdf8;border:1px solid var(--line);border-radius:4px;padding:34px 30px}
+.stats.trust small{margin-bottom:14px}
+.stats.trust b{margin-bottom:12px;line-height:1.2}
+.stats.trust span{line-height:1.7}
+.services-grid,.work-grid,.steps,.plans{gap:28px}
+.svc-body,.work-body{padding:30px 28px 32px}
+.svc p,.work-body p{margin-top:14px;line-height:1.65}
+.svc-foot,.work-link{margin-top:24px}
+.step{padding:36px 34px}
+.step p{margin-top:14px;line-height:1.65}
+.plan{padding:42px 40px}
+.cat-body{padding:46px 44px}
+.cat-body p{margin-top:16px;line-height:1.65}
+.sys-feats{gap:22px}
+.sys-feat{padding:30px 28px}
+.sys-feat ul{margin-top:18px;line-height:2}
+.sys-mods{gap:18px}
+button.sys-mod,.sys-mod{padding:24px 26px}
+.sys-mod p{margin-top:8px;line-height:1.65}
+.kpis{gap:16px}
+.kpi{padding:20px 22px}
+.kpi b{margin-top:6px}
+.dash{padding:30px}
+.sys-detail{padding:32px}
+@media(max-width:760px){
+  .stats.trust{gap:16px;margin-top:44px}
+  .stats.trust>div{padding:28px 24px;border-bottom:1px solid var(--line)}
+  .stats.trust small{margin-bottom:12px}
+  .stats.trust b{margin-bottom:10px}
+  .services-grid,.work-grid,.steps,.plans{gap:20px}
+  .svc-body,.work-body{padding:26px 24px 28px}
+  .step{padding:30px 26px}
+  .plan{padding:36px 28px}
+  .cat-body{padding:34px 26px 36px}
+  .sys-feat{padding:26px 24px}
+  button.sys-mod,.sys-mod{padding:22px}
+  .dash{padding:22px}
+  .sys-detail{padding:24px 22px}
+}
 </style>
 </head>
 <body>
