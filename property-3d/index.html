@@ -16,7 +16,7 @@ body.night .hero{color:#f5efe4}
 .hero h1{font-size:clamp(26px,4.4vw,44px);line-height:1.05;font-weight:850;letter-spacing:-.02em}
 .hero p{margin-top:8px;font-size:14px;line-height:1.45;opacity:.88}
 .hint{display:inline-block;margin-top:12px;background:#10233fd9;color:#ffe9b8;padding:8px 12px;border-radius:999px;font-size:12.5px;font-weight:700}
-.card{position:fixed;right:16px;top:64px;z-index:5;width:min(300px,86vw);background:rgba(13,25,44,.88);backdrop-filter:blur(10px);border:1px solid #c9a24b66;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005}
+.card{position:fixed;right:16px;top:64px;z-index:7;transition:bottom .35s ease,opacity .35s ease;width:min(300px,86vw);background:rgba(13,25,44,.88);backdrop-filter:blur(10px);border:1px solid #c9a24b66;border-radius:18px;padding:16px;box-shadow:0 18px 50px #0005}
 .card h2{font-size:19px}.card .sub{color:#e8cf96;font-size:13px;margin:3px 0 10px;font-weight:700}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px}.card dt{opacity:.65}.card dd{text-align:right;font-weight:650}
 .cta{display:block;text-align:center;margin-top:13px;background:#c9a24b;color:#14100a;font-weight:850;text-decoration:none;padding:11px;border-radius:12px}
@@ -29,17 +29,35 @@ button:hover{background:#ffffff2b}button.on{background:#c9a24b;color:#14100a;bor
 input[type=range]{accent-color:#c9a24b;width:130px}
 .rooms{margin-top:8px;display:none}.rooms.show{display:flex}
 .rooms button{background:#ffe9b81c;border-color:#c9a24b77}
-#modal{position:fixed;inset:0;z-index:20;background:#050a16f2;display:none;flex-direction:column}
-#modal.show{display:flex}
+#modal{position:fixed;inset:0;z-index:20;background:#050a16f2;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+#modal.show{opacity:1;visibility:visible}
 .mhead{display:flex;justify-content:space-between;align-items:center;padding:14px 18px}
 .mhead h3{font-size:20px}.mhead span{color:#e8cf96;font-size:12px;font-weight:800;letter-spacing:.1em}
 #pano{flex:1;overflow:hidden;position:relative;cursor:grab;touch-action:none}
-#pano img{position:absolute;top:0;left:50%;height:100%;width:190%;max-width:none;object-fit:cover;transform:translateX(-50%);user-select:none;-webkit-user-drag:none}
+#pano img{position:absolute;top:0;left:50%;height:100%;width:190%;max-width:none;object-fit:cover;transform:translateX(-50%);user-select:none;-webkit-user-drag:none;transition:opacity .55s ease}
 .draghint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#000a;color:#ffe9b8;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:750;pointer-events:none}
 #fallback{position:fixed;inset:0;z-index:30;overflow:auto;background:#0d192c;padding:22px;display:none}
 #fallback.show{display:block}#fallback img{width:min(520px,92vw);border-radius:18px;display:block;margin:14px auto}
 #fallback p{text-align:center;opacity:.85}
-@media(max-width:760px){.hero{max-width:62vw}.hero p{display:none}.card{top:auto;bottom:158px;right:10px;width:225px;padding:12px}.card dl{display:none}.cta{padding:9px}}
+#reveal{position:fixed;inset:0;z-index:18;background:#050a16;opacity:0;visibility:hidden;transition:opacity 1.25s ease,visibility 1.25s}
+#reveal.show{opacity:1;visibility:visible}
+#revealPan{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+#reveal.show #revealPan{animation:kenburns 9s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+#revealImg{position:absolute;top:0;left:50%;height:100%;width:190%;max-width:none;object-fit:cover;transform:translateX(-50%);user-select:none;-webkit-user-drag:none;transition:opacity .6s ease}
+#revealShade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#050a1666 0%,transparent 32%,transparent 52%,#050a16d9 100%)}
+#revealCap{position:absolute;left:20px;right:20px;bottom:calc(86px + env(safe-area-inset-bottom));pointer-events:none}
+#revealCap span{color:#e8cf96;font-size:12px;font-weight:800;letter-spacing:.14em}
+#revealCap h3{font-size:clamp(26px,5vw,44px);line-height:1.05;margin-top:5px;text-shadow:0 2px 18px #000c}
+#revealCap p{margin-top:7px;font-size:14px;opacity:.92;text-shadow:0 1px 10px #000c}
+#revealBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:min(760px,96vw)}
+#revealBar button{background:#0d192cd9;backdrop-filter:blur(8px)}
+#revealBar button.on{background:#c9a24b;color:#14100a;border-color:#c9a24b}
+@media(max-width:760px){.hero{max-width:58vw;top:56px}.hero h1{font-size:25px}.hero p{display:none}
+.card{top:auto;bottom:calc(var(--dockH,168px) + 26px + env(safe-area-inset-bottom));right:10px;width:min(228px,60vw);padding:12px;max-height:38vh;overflow:auto}
+.card dl{display:none}.card .trial{display:none}.cta{padding:9px;margin-top:9px}
+#revealCap{bottom:calc(118px + env(safe-area-inset-bottom))}}
+@media(max-height:560px){.hero p{display:none}.card dl{display:none}}
 </style></head><body>
 
 <div id="stage"></div>
@@ -61,6 +79,17 @@ input[type=range]{accent-color:#c9a24b;width:130px}
 </nav>
 <div id="modal" role="dialog" aria-label="Room view"><div class="mhead"><div><span>360° ROOM VIEW</span><h3 id="mTitle">Living Room</h3></div>
 <button id="mClose">Close</button></div><div id="pano"><img id="mImg" alt="Room interior"><div class="draghint">Drag to look around</div></div></div>
+<div id="reveal" role="dialog" aria-label="Realistic interior view">
+<div id="revealPan"><img id="revealImg" alt="Realistic furnished interior"></div>
+<div id="revealShade"></div>
+<div id="revealCap"><span id="revealKicker">STEP INSIDE</span><h3 id="revealTitle">Living Room</h3>
+<p id="revealSub">Drag to look around the furnished home.</p></div>
+<div id="revealBar">
+<button data-reveal="Living Room|living">Living</button>
+<button data-reveal="Kitchen &amp; Dining|kitchen">Kitchen</button>
+<button data-reveal="Master Bedroom|bedroom">Bedroom</button>
+<button id="revealBack">&#8592; Dollhouse View</button>
+</div></div>
 <div id="fallback"><h2 style="text-align:center">The Residence Tower</h2>
 <p>Interactive 3D is unavailable in this browser. Here is the tower and interiors.</p><img id="fbTower" alt="Residence tower">
 <p>Trial AED 150 · WhatsApp +971 54 310 2574</p></div>
@@ -89,8 +118,37 @@ FLOORS.forEach((f,i)=>{const b=document.createElement('button');b.textContent=i=
  b.onclick=()=>selectFloor(i);floorRow.appendChild(b);f.btn=b;});
 ROOMS.forEach(([name,key])=>{const b=document.createElement('button');b.textContent=name;
  b.onclick=()=>openRoom(name,key);roomRow.appendChild(b);});
-function openRoom(name,key){$('mTitle').textContent=name;$('mImg').src=IMG[key];
- $('mImg').style.transform='translateX(-50%)';$('modal').classList.add('show');}
+function openRoom(name,key){const im=$('mImg'),swap=()=>{$('mTitle').textContent=name;im.src=IMG[key];
+ im.style.transform='translateX(-50%)';im.style.opacity=1;};
+ if($('modal').classList.contains('show')){im.style.opacity=0;setTimeout(swap,320);}else swap();
+ $('modal').classList.add('show');}
+/* Realistic interior reveal: crossfades in after the dollhouse lift settles */
+let revealTimer=null,revealOff=0;
+function showReveal(name,key,sub){const im=$('revealImg');
+ const swap=()=>{$('revealTitle').textContent=name;$('revealSub').textContent=sub||'Drag to look around the furnished home.';
+  im.src=IMG[key];revealOff=0;im.style.transform='translateX(-50%)';im.style.opacity=1;
+  document.querySelectorAll('#revealBar [data-reveal]').forEach(b=>
+   b.classList.toggle('on',b.dataset.reveal.split('|')[1]===key));};
+ if($('reveal').classList.contains('show')){im.style.opacity=0;setTimeout(swap,340);}else swap();
+ $('reveal').classList.add('show');}
+function hideReveal(){$('reveal').classList.remove('show');}
+function cancelReveal(){if(revealTimer){clearTimeout(revealTimer);revealTimer=null;}}
+function scheduleReveal(ms,name,key,sub){cancelReveal();
+ revealTimer=setTimeout(()=>{revealTimer=null;showReveal(name,key,sub);},ms);}
+$('revealBack').onclick=()=>{cancelReveal();hideReveal();};
+document.querySelectorAll('#revealBar [data-reveal]').forEach(b=>{
+ b.onclick=()=>{const [n,k]=b.dataset.reveal.split('|');showReveal(n,k);};});
+(()=>{let drag=false,sx=0,base=0;const p=$('revealPan'),im=$('revealImg');
+ p.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;base=revealOff;p.setPointerCapture(e.pointerId);});
+ p.addEventListener('pointermove',e=>{if(!drag)return;
+  revealOff=Math.max(-45,Math.min(45,base+(e.clientX-sx)/p.clientWidth*90));
+  im.style.transform='translateX(calc(-50% + '+revealOff+'%))';});
+ ['pointerup','pointercancel'].forEach(ev=>p.addEventListener(ev,()=>drag=false));})();
+/* Keep the info card clear of the dock, whatever height the dock grows to */
+(()=>{const dock=document.querySelector('.dock');
+ const set=()=>document.documentElement.style.setProperty('--dockH',dock.offsetHeight+'px');
+ if(window.ResizeObserver)new ResizeObserver(set).observe(dock);
+ addEventListener('resize',set);set();})();
 $('mClose').onclick=()=>$('modal').classList.remove('show');
 (()=>{let drag=false,sx=0,off=0,base=0;const p=$('pano'),im=$('mImg');
  p.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;base=off;p.setPointerCapture(e.pointerId);});
@@ -267,7 +325,7 @@ for(let i=0;i<NF;i++){
  g.traverse(o=>{if(o.isMesh){o.userData.floor=i;clickable.push(o);}});
  const mats=[];g.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];
   ms.forEach(m=>{if(!mats.includes(m))mats.push({m,base:m.opacity,glass:m.transparent});});}});
- floors.push({g,i,baseY:.22+i*FH,lift:0,liftT:0,front:0,frontT:0,glassF,mats,mk});
+ floors.push({g,i,baseY:.22+i*FH,lift:0,liftT:0,liftV:0,liftDelay:0,front:0,frontT:0,frontV:0,frontDelay:0,glassF,mats,mk});
 }
 /* roof / crown */
 const roof=new T.Group();roof.position.y=.22+NF*FH;scene.add(roof);
@@ -280,13 +338,25 @@ cyl(roof,.55,.55,.4,mat(0x3a332a,.7),-.4,.42,2.5,24);
  cyl(roof,.34,.27,.55,mat(0xcbb894,.85),x,.5,z);sph(roof,.55,mat(0x4d7d3a,.96),x,1.25,z,1.1);});
 const roofMats=[];roof.traverse(o=>{if(o.isMesh){const ms=Array.isArray(o.material)?o.material:[o.material];
  ms.forEach(m=>{if(!roofMats.some(r=>r.m===m))roofMats.push({m,base:m.opacity,glass:m.transparent});});}});
-const roofState={g:roof,baseY:.22+NF*FH,lift:0,liftT:0,mats:roofMats};
+const roofState={g:roof,baseY:.22+NF*FH,lift:0,liftT:0,liftV:0,liftDelay:0,mats:roofMats};
 /* entrance canopy */
 box(G,5.4,.18,2.2,mat(0xe7ddca,.6),0,1.75,5.1);
 [-2.4,2.4].forEach(x=>cyl(G,.09,.09,1.75,mat(0x8a6f4d,.6,.3),x,.88,5.9));
 
 function setOpacity(list,o){list.forEach(({m,base,glass})=>{m.transparent=glass||o<.999;
  m.opacity=base*o;m.depthWrite=glass?false:o>.92;});}
+const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+/* Critically damped smoothing: slow start, gentle settle, no snap or overshoot.
+   Returns [value, velocity]. smoothTime is roughly the time to arrive. */
+function smoothDamp(cur,target,vel,smoothTime,dt){
+ const omega=2/Math.max(.0001,smoothTime),x=omega*dt;
+ const exp=1/(1+x+.48*x*x+.235*x*x*x),change=cur-target;
+ const temp=(vel+omega*change)*dt;
+ let out=target+(change+temp)*exp;
+ let v=(vel-omega*temp)*exp;
+ if((target-cur>0)===(out>target)){out=target;v=0;}
+ if(Math.abs(out-target)<.0008&&Math.abs(v)<.004){out=target;v=0;}
+ return [out,v];}
 
 /* ---------------- camera / interaction ---------------- */
 const cam={th:.62,ph:1.06,r:36,tx:0,ty:6.2,tz:0};
@@ -295,10 +365,18 @@ let selected=-1,spin=false;
 function applyCam(){const sp=Math.sin(cam.ph);
  camera.position.set(cam.tx+cam.r*sp*Math.sin(cam.th),cam.ty+cam.r*Math.cos(cam.ph),
   cam.tz+cam.r*sp*Math.cos(cam.th));camera.lookAt(cam.tx,cam.ty,cam.tz);}
-selectFloor=function(i){selected=i;
+selectFloor=function(i){selected=i;cancelReveal();hideReveal();
+ const now=performance.now();
  floors.forEach((f,j)=>{f.liftT=j>i?1:0;f.frontT=j===i?1:0;
-  f.mk.forEach(s=>s.visible=j===i);});
- roofState.liftT=1;
+  /* floors peel away one by one, lowest of the lifted stack first */
+  f.liftDelay=j>i?now+(j-i-1)*240:now;f.frontDelay=now+650;});
+ roofState.liftT=1;roofState.liftDelay=now+Math.max(0,NF-1-i)*240;
+ /* let the lift + dollhouse breathe, then crossfade into the real interior */
+ const liftMs=2750+Math.max(0,NF-1-i)*240;
+ if(i===0)scheduleReveal(liftMs+900,'Grand Lobby','lobby',
+  FLOORS[i].n+' \u00b7 '+FLOORS[i].t+' \u00b7 drag to look around.');
+ else scheduleReveal(liftMs+900,'Living Room','living',
+  FLOORS[i].n+' \u00b7 '+FLOORS[i].t+' \u00b7 '+FLOORS[i].a+' \u00b7 drag to look around.');
  const y=.22+i*FH;
  Object.assign(goal,{th:.5,ph:.6,r:19.5,tx:0,ty:y+.55,tz:.3});
  const f=FLOORS[i];$('fTitle').textContent=f.n+' — '+f.t;
@@ -307,9 +385,10 @@ selectFloor=function(i){selected=i;
  FLOORS.forEach((ff,j)=>ff.btn.classList.toggle('on',j===i));
  roomRow.classList.add('show');
  $('hint').textContent='Dollhouse view — tap 1–4 inside, or Tower View to rebuild';};
-towerView=function(){selected=-1;
- floors.forEach(f=>{f.liftT=0;f.frontT=0;f.mk.forEach(s=>s.visible=false);});
- roofState.liftT=0;Object.assign(goal,{th:.62,ph:1.06,r:36,tx:0,ty:6.2,tz:0});
+towerView=function(){selected=-1;cancelReveal();hideReveal();
+ const now=performance.now();
+ floors.forEach((f,j)=>{f.liftT=0;f.frontT=0;f.liftDelay=now+(NF-j)*130;f.frontDelay=now;});
+ roofState.liftT=0;roofState.liftDelay=now;Object.assign(goal,{th:.62,ph:1.06,r:36,tx:0,ty:6.2,tz:0});
  $('fTitle').textContent='The Residence Tower';
  $('fSub').textContent='8 storeys · Pool · Gym · Garden';
  $('fType').textContent='1 – 3 Bedroom';$('fArea').textContent='780 – 1,850 sq ft';
@@ -321,7 +400,7 @@ $('spinBtn').onclick=e=>{spin=!spin;e.target.classList.toggle('on',spin);};
 
 const el=renderer.domElement,ray=new T.Raycaster(),ptr=new T.Vector2();
 let drag=null,pinch=0;
-el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0};
+el.addEventListener('pointerdown',e=>{cancelReveal();drag={x:e.clientX,y:e.clientY,moved:0};
  el.setPointerCapture(e.pointerId);});
 el.addEventListener('pointermove',e=>{if(!drag)return;
  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);
@@ -336,7 +415,7 @@ el.addEventListener('pointerup',e=>{const wasDrag=drag&&drag.moved>7;drag=null;
  const hit=ray.intersectObjects(clickable.filter(o=>{
   const f=floors[o.userData.floor];return f&&f.lift<.5;}),false)[0];
  if(hit)selectFloor(hit.object.userData.floor);});
-el.addEventListener('wheel',e=>{e.preventDefault();
+el.addEventListener('wheel',e=>{e.preventDefault();cancelReveal();
  goal.r=Math.max(11,Math.min(52,goal.r+e.deltaY*.03));},{passive:false});
 el.addEventListener('touchmove',e=>{if(e.touches.length===2){
  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
@@ -360,22 +439,33 @@ function resize(){const w=innerWidth,h=innerHeight;
  renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();}
 addEventListener('resize',resize);resize();
 
-const clock=new T.Clock();
+const clock=new T.Clock(),camV={th:0,ph:0,r:0,tx:0,ty:0,tz:0};
+const CAM_T={th:.62,ph:.72,r:1.05,tx:1.0,ty:1.0,tz:1.0}; // slow, buttery camera fly
 (function loop(){requestAnimationFrame(loop);
- const dt=Math.min(clock.getDelta(),.05),k=1-Math.pow(.0018,dt); // smooth ~1.4s
- if(spin)goal.th+=dt*.25;
- ['th','ph','r','tx','ty','tz'].forEach(p=>cam[p]+=(goal[p]-cam[p])*k);
+ const dt=Math.min(clock.getDelta(),.05),now=performance.now();
+ if(spin)goal.th+=dt*.22;
+ ['th','ph','r','tx','ty','tz'].forEach(p=>{
+  [cam[p],camV[p]]=smoothDamp(cam[p],goal[p],camV[p],CAM_T[p],dt);});
  applyCam();
- floors.forEach(f=>{f.lift+=(f.liftT-f.lift)*k;f.front+=(f.frontT-f.front)*k;
-  const liftY=f.lift*(5.5+Math.max(0,f.i-Math.max(selected,0))*1.15);
+ floors.forEach(f=>{
+  const liftTarget=now<f.liftDelay?f.lift:f.liftT;
+  const frontTarget=now<f.frontDelay?f.front:f.frontT;
+  [f.lift,f.liftV]=smoothDamp(f.lift,liftTarget,f.liftV,.92,dt);
+  [f.front,f.frontV]=smoothDamp(f.front,frontTarget,f.frontV,.75,dt);
+  const liftY=f.lift*(6.2+Math.max(0,f.i-Math.max(selected,0))*1.25);
   f.g.position.y=f.baseY+liftY;
-  setOpacity(f.mats,1-f.lift*.97);
-  f.glassF.opacity=.42*(1-f.front*.88)*(1-f.lift*.97);
-  f.g.visible=f.lift<.985;});
- roofState.lift+=(roofState.liftT-roofState.lift)*k;
- roof.position.y=roofState.baseY+roofState.lift*9;
- setOpacity(roofState.mats,1-roofState.lift*.97);
- roof.visible=roofState.lift<.985;
+  /* rise solid first, only melt away near the top of the lift */
+  const fade=1-sstep(.3,1,f.lift)*.97;
+  setOpacity(f.mats,fade);
+  f.glassF.opacity=.42*(1-f.front*.9)*fade;
+  f.g.visible=f.lift<.995;
+  f.mk.forEach(s=>{s.visible=f.front>.03;s.material.opacity=f.front;
+   const sc=.46+.18*f.front;s.scale.set(sc,sc,1);});});
+ const roofTarget=now<roofState.liftDelay?roofState.lift:roofState.liftT;
+ [roofState.lift,roofState.liftV]=smoothDamp(roofState.lift,roofTarget,roofState.liftV,.92,dt);
+ roof.position.y=roofState.baseY+roofState.lift*10;
+ setOpacity(roofState.mats,1-sstep(.3,1,roofState.lift)*.97);
+ roof.visible=roofState.lift<.995;
  renderer.render(scene,camera);})();
 }
 </script>
