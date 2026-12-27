@@ -40,12 +40,57 @@ background:linear-gradient(90deg,#1c2b47 0 18%,#d4af5f 18% 20%,#e9e2d0 20% 42%,#
 .cta{text-align:center;background:linear-gradient(135deg,#16213a,#2a2113);border:1px solid #d4af5f;border-radius:22px;padding:30px 18px;margin-top:36px}
 .cta a{display:inline-block;margin-top:16px;background:#25d366;color:#062b16;text-decoration:none;font-weight:800;padding:14px 22px;border-radius:99px}
 footer{text-align:center;color:#8b96ad;padding:24px;font-size:13px}
+
+.stage{height:min(72vh,640px);min-height:480px}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#fallback{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none;perspective:900px;transition:opacity .4s}
+#fallback svg{width:min(96%,820px);height:96%;filter:drop-shadow(0 18px 24px rgba(20,35,60,.25));transform-origin:50% 65%}
+#fallback.webgl-ok{opacity:0}
+.hint{z-index:3}
+.fb-front{fill:#efe6d0;stroke:#b49b5f;stroke-width:2}
+.fb-side{fill:#cbbd97;stroke:#a98f52;stroke-width:2}
+.fb-floor:nth-child(even) .fb-front{fill:#e2d5b8}
+.fb-floor.selected .fb-front{fill:#d4af5f}
+.fb-floor.selected .fb-side{fill:#a9822f}
+.fb-win{fill:url(#winPat);opacity:.9}
+.fb-label{font:700 17px system-ui,Arial;fill:#17304f}
+.fb-amen{stroke:#fff;stroke-width:3}
+.fb-amen.active{stroke:#d4af5f;stroke-width:6}
+.stage.night{background:linear-gradient(#0b1630,#1d335c)}
+.stage.night .fb-label{fill:#e8eefc}
+.stage.night .fb-front{fill:#31415f}
+.stage.night .fb-side{fill:#22314d}
+.stage.night .fb-floor.selected .fb-front{fill:#d4af5f}
 </style></head><body>
 <header><div class="logo">DIGITALIZE <span>YOUR BUSINESS</span></div><div class="badge">SAMPLE DEMO</div></header>
 <div class="hero"><h1>Walk the tower.<br><em>Choose your floor.</em></h1>
 <p class="sub">A sample 3D property website for villas and apartments — rotate the tower, select a floor, scroll from lobby to bedroom, and switch between day and night. This is a demo, not a real listing.</p></div>
 <main class="wrap">
-<div class="stage"><canvas id="scene"></canvas><div class="hint">Drag to rotate · Scroll / pinch to zoom</div></div>
+<div class="stage" id="stage"><canvas id="scene"></canvas>
+<div id="fallback" aria-label="Sample tower illustration"><svg id="fbSvg" viewBox="0 0 800 560" role="img" aria-label="Sample 3D tower with pool gym and garden">
+<defs><pattern id="winPat" width="30" height="28" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="20" height="18" rx="2" fill="#79b9dc"/></pattern></defs>
+<circle id="fbSun" cx="680" cy="78" r="34" fill="#ffd66b"/>
+<rect x="40" y="468" width="720" height="54" rx="18" fill="#8fb573"/>
+<rect x="150" y="430" width="500" height="48" rx="10" fill="#e8e0cc" stroke="#b49b5f" stroke-width="3"/>
+<rect id="fb-pool" class="fb-amen" x="62" y="414" width="150" height="58" rx="24" fill="#27b6e8"/>
+<text class="fb-label" x="104" y="500">POOL</text>
+<rect id="fb-gym" class="fb-amen" x="590" y="392" width="140" height="80" rx="10" fill="#33415f"/>
+<rect x="590" y="392" width="140" height="16" fill="#d4af5f"/><text class="fb-label" x="632" y="500">GYM</text>
+<g id="fb-garden" class="fb-amen"><rect x="596" y="478" width="140" height="38" rx="14" fill="#4d9b57"/><circle cx="626" cy="466" r="24" fill="#2e7d46"/><circle cx="668" cy="456" r="30" fill="#359154"/><circle cx="708" cy="468" r="22" fill="#2e7d46"/></g>
+<text class="fb-label" x="626" y="540">GARDEN</text>
+<g class="fb-floor" data-floor="0"><polygon class="fb-side" points="490,392 532,372 532,410 490,430"/><rect class="fb-front" x="310" y="392" width="180" height="38"/><rect class="fb-win" x="316" y="397" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="1"><polygon class="fb-side" points="490,354 532,334 532,372 490,392"/><rect class="fb-front" x="310" y="354" width="180" height="38"/><rect class="fb-win" x="316" y="359" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="2"><polygon class="fb-side" points="490,316 532,296 532,334 490,354"/><rect class="fb-front" x="310" y="316" width="180" height="38"/><rect class="fb-win" x="316" y="321" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="3"><polygon class="fb-side" points="490,278 532,258 532,296 490,316"/><rect class="fb-front" x="310" y="278" width="180" height="38"/><rect class="fb-win" x="316" y="283" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="4"><polygon class="fb-side" points="490,240 532,220 532,258 490,278"/><rect class="fb-front" x="310" y="240" width="180" height="38"/><rect class="fb-win" x="316" y="245" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="5"><polygon class="fb-side" points="490,202 532,182 532,220 490,240"/><rect class="fb-front" x="310" y="202" width="180" height="38"/><rect class="fb-win" x="316" y="207" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="6"><polygon class="fb-side" points="490,164 532,144 532,182 490,202"/><rect class="fb-front" x="310" y="164" width="180" height="38"/><rect class="fb-win" x="316" y="169" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="7"><polygon class="fb-side" points="490,126 532,106 532,144 490,164"/><rect class="fb-front" x="310" y="126" width="180" height="38"/><rect class="fb-win" x="316" y="131" width="168" height="28"/></g>
+<g class="fb-floor" data-floor="8"><polygon class="fb-side" points="475,88 517,68 517,106 475,126"/><rect class="fb-front" x="325" y="88" width="150" height="38"/><rect class="fb-win" x="331" y="93" width="138" height="28"/></g>
+
+<polygon points="352,88 448,88 490,68 394,68" fill="#33415f"/><rect x="378" y="34" width="44" height="38" fill="#33415f"/><circle cx="400" cy="26" r="8" fill="#ff4444"/>
+<text class="fb-label" x="330" y="540">SAMPLE TOWER</text>
+</svg></div><div class="hint">Drag to rotate · Scroll / pinch to zoom</div></div>
 <div class="controls">
 <button id="dayNight">🌙 Night View</button><button id="spin">⟳ 360° Tour</button><button id="auto">Auto Rotate</button>
 <button data-amen="pool">🏊 Pool</button><button data-amen="gym">🏋️ Gym</button><button data-amen="garden">🌿 Garden</button><button data-amen="tower">🏢 Tower</button>
@@ -103,29 +148,9 @@ const t="160",e={LEFT:0,MIDDLE:1,RIGHT:2,ROTATE:0,DOLLY:1,PAN:2},n={ROTATE:0,PAN
 return {ACESFilmicToneMapping:nt,AddEquation:M,AddOperation:K,AdditiveAnimationBlendMode:Oe,AdditiveBlending:_,AgXToneMapping:rt,AlphaFormat:Ft,AlwaysCompare:Tn,AlwaysDepth:k,AlwaysStencilFunc:_n,AmbientLight:op,AnimationAction:Jp,AnimationClip:Ld,AnimationLoader:Hd,AnimationMixer:$p,AnimationObjectGroup:Zp,AnimationUtils:vd,ArcCurve:Oh,ArrayCamera:Gl,ArrowHelper:Gm,AttachedBindMode:st,Audio:Np,AudioAnalyser:Hp,AudioContext:Mp,AudioListener:Up,AudioLoader:Sp,AxesHelper:Wm,BackSide:d,BasicDepthPacking:ke,BasicShadowMap:o,BatchedMesh:ch,Bone:Uc,BooleanKeyframeTrack:Ed,Box2:hm,Box3:Oi,Box3Helper:Bm,BoxGeometry:qs,BoxHelper:Fm,BufferAttribute:cs,BufferGeometry:As,BufferGeometryLoader:mp,ByteType:At,Cache:Ud,Camera:Qs,CameraHelper:Nm,CanvasTexture:Uh,CapsuleGeometry:iu,CatmullRomCurve3:kh,CineonToneMapping:et,CircleGeometry:ru,ClampToEdgeWrapping:mt,Clock:Ap,Color:Kr,ColorKeyframeTrack:Td,ColorManagement:mi,CompressedArrayTexture:Lh,CompressedCubeTexture:Ih,CompressedTexture:Ph,CompressedTextureLoader:Vd,ConeGeometry:au,ConstantAlphaFactor:z,ConstantColorFactor:F,CubeCamera:na,CubeReflectionMapping:lt,CubeRefractionMapping:ct,CubeTexture:ia,CubeTextureLoader:Gd,CubeUVReflectionMapping:dt,CubicBezierCurve:jh,CubicBezierCurve3:qh,CubicInterpolant:yd,CullFaceBack:r,CullFaceFront:s,CullFaceFrontBack:a,CullFaceNone:i,Curve:Nh,CurvePath:tu,CustomBlending:y,CustomToneMapping:it,CylinderGeometry:su,Cylindrical:lm,Data3DTexture:Ci,DataArrayTexture:Ai,DataTexture:Nc,DataTextureLoader:Wd,DataUtils:as,DecrementStencilOp:an,DecrementWrapStencilOp:ln,DefaultLoadingManager:Dd,DepthFormat:Vt,DepthStencilFormat:kt,DepthTexture:Ka,DetachedBindMode:at,DirectionalLight:ap,DirectionalLightHelper:Lm,DiscreteInterpolant:Sd,DisplayP3ColorSpace:Ze,DodecahedronGeometry:lu,DoubleSide:p,DstAlphaFactor:I,DstColorFactor:N,DynamicCopyUsage:Un,DynamicDrawUsage:An,DynamicReadUsage:Pn,EdgesGeometry:pu,EllipseCurve:Dh,EqualCompare:yn,EqualDepth:X,EqualStencilFunc:dn,EquirectangularReflectionMapping:ht,EquirectangularRefractionMapping:ut,Euler:xr,EventDispatcher:Hn,ExtrudeGeometry:Gu,FileLoader:zd,Float16BufferAttribute:_s,Float32BufferAttribute:vs,Float64BufferAttribute:xs,FloatType:It,Fog:Ql,FogExp2:$l,FramebufferTexture:Ch,FrontSide:u,Frustum:ua,GLBufferAttribute:im,GLSL1:Dn,GLSL3:On,GreaterCompare:Sn,GreaterDepth:q,GreaterEqualCompare:En,GreaterEqualDepth:j,GreaterEqualStencilFunc:gn,GreaterStencilFunc:mn,GridHelper:wm,Group:Wl,HalfFloatType:Ut,HemisphereLight:qd,HemisphereLightHelper:Tm,IcosahedronGeometry:Xu,ImageBitmapLoader:xp,ImageLoader:kd,ImageUtils:vi,IncrementStencilOp:sn,IncrementWrapStencilOp:on,InstancedBufferAttribute:Bc,InstancedBufferGeometry:pp,InstancedInterleavedBuffer:nm,InstancedMesh:jc,Int16BufferAttribute:ps,Int32BufferAttribute:fs,Int8BufferAttribute:hs,IntType:Pt,InterleavedBuffer:ec,InterleavedBufferAttribute:ic,Interpolant:xd,InterpolateDiscrete:Ce,InterpolateLinear:Pe,InterpolateSmooth:Le,InvertStencilOp:cn,KeepStencilOp:nn,KeyframeTrack:bd,LOD:Sc,LatheGeometry:nu,Layers:yr,LessCompare:xn,LessDepth:G,LessEqualCompare:Mn,LessEqualDepth:W,LessEqualStencilFunc:pn,LessStencilFunc:un,Light:jd,LightProbe:hp,Line:gh,Line3:pm,LineBasicMaterial:hh,LineCurve:Yh,LineCurve3:Zh,LineDashedMaterial:dd,LineLoop:yh,LineSegments:xh,LinearDisplayP3ColorSpace:Je,LinearEncoding:He,LinearFilter:Mt,LinearInterpolant:Md,LinearMipMapLinearFilter:Tt,LinearMipMapNearestFilter:bt,LinearMipmapLinearFilter:Et,LinearMipmapNearestFilter:St,LinearSRGBColorSpace:Ye,LinearToneMapping:Q,LinearTransfer:Ke,Loader:Od,LoaderUtils:dp,LoadingManager:Nd,LoopOnce:we,LoopPingPong:Re,LoopRepeat:Ae,LuminanceAlphaFormat:Ht,LuminanceFormat:zt,MOUSE:e,Material:ts,MaterialLoader:up,MathUtils:Qn,Matrix3:ei,Matrix4:cr,MaxEquation:T,Mesh:Xs,MeshBasicMaterial:es,MeshDepthMaterial:Fl,MeshDistanceMaterial:Bl,MeshLambertMaterial:hd,MeshMatcapMaterial:ud,MeshNormalMaterial:cd,MeshPhongMaterial:od,MeshPhysicalMaterial:ad,MeshStandardMaterial:sd,MeshToonMaterial:ld,MinEquation:E,MirroredRepeatWrapping:ft,MixOperation:J,MultiplyBlending:x,MultiplyOperation:Z,NearestFilter:gt,NearestMipMapLinearFilter:yt,NearestMipMapNearestFilter:vt,NearestMipmapLinearFilter:xt,NearestMipmapNearestFilter:_t,NeverCompare:vn,NeverDepth:V,NeverStencilFunc:hn,NoBlending:f,NoColorSpace:je,NoToneMapping:$,NormalAnimationBlendMode:De,NormalBlending:g,NotEqualCompare:bn,NotEqualDepth:Y,NotEqualStencilFunc:fn,NumberKeyframeTrack:wd,Object3D:Nr,ObjectLoader:fp,ObjectSpaceNormalMap:Xe,OctahedronGeometry:ju,OneFactor:A,OneMinusConstantAlphaFactor:H,OneMinusConstantColorFactor:B,OneMinusDstAlphaFactor:U,OneMinusDstColorFactor:D,OneMinusSrcAlphaFactor:L,OneMinusSrcColorFactor:C,OrthographicCamera:Ta,P3Primaries:tn,PCFShadowMap:l,PCFSoftShadowMap:c,PMREMGenerator:Oa,Path:eu,PerspectiveCamera:ta,Plane:la,PlaneGeometry:ma,PlaneHelper:zm,PointLight:rp,PointLightHelper:Mm,Points:wh,PointsMaterial:Mh,PolarGridHelper:Am,PolyhedronGeometry:ou,PositionalAudio:zp,PropertyBinding:Yp,PropertyMixer:Vp,QuadraticBezierCurve:Jh,QuadraticBezierCurve3:Kh,Quaternion:Ii,QuaternionKeyframeTrack:Rd,QuaternionLinearInterpolant:Ad,RED_GREEN_RGTC2_Format:Ee,RED_RGTC1_Format:Se,REVISION:t,RGBADepthPacking:Ge,RGBAFormat:Bt,RGBAIntegerFormat:qt,RGBA_ASTC_10x10_Format:ge,RGBA_ASTC_10x5_Format:pe,RGBA_ASTC_10x6_Format:me,RGBA_ASTC_10x8_Format:fe,RGBA_ASTC_12x10_Format:_e,RGBA_ASTC_12x12_Format:ve,RGBA_ASTC_4x4_Format:se,RGBA_ASTC_5x4_Format:ae,RGBA_ASTC_5x5_Format:oe,RGBA_ASTC_6x5_Format:le,RGBA_ASTC_6x6_Format:ce,RGBA_ASTC_8x5_Format:he,RGBA_ASTC_8x6_Format:ue,RGBA_ASTC_8x8_Format:de,RGBA_BPTC_Format:xe,RGBA_ETC2_EAC_Format:re,RGBA_PVRTC_2BPPV1_Format:ee,RGBA_PVRTC_4BPPV1_Format:te,RGBA_S3TC_DXT1_Format:Zt,RGBA_S3TC_DXT3_Format:Jt,RGBA_S3TC_DXT5_Format:Kt,RGB_BPTC_SIGNED_Format:ye,RGB_BPTC_UNSIGNED_Format:Me,RGB_ETC1_Format:ne,RGB_ETC2_Format:ie,RGB_PVRTC_2BPPV1_Format:Qt,RGB_PVRTC_4BPPV1_Format:$t,RGB_S3TC_DXT1_Format:Yt,RGFormat:Xt,RGIntegerFormat:jt,RawShaderMaterial:rd,Ray:lr,Raycaster:rm,Rec709Primaries:Qe,RectAreaLight:lp,RedFormat:Gt,RedIntegerFormat:Wt,ReinhardToneMapping:tt,RenderTarget:Ti,RepeatWrapping:pt,ReplaceStencilOp:rn,ReverseSubtractEquation:b,RingGeometry:qu,SIGNED_RED_GREEN_RGTC2_Format:Te,SIGNED_RED_RGTC1_Format:be,SRGBColorSpace:qe,SRGBTransfer:$e,Scene:tc,ShaderChunk:fa,ShaderLib:_a,ShaderMaterial:$s,ShadowMaterial:id,Shape:mu,ShapeGeometry:Yu,ShapePath:Xm,ShapeUtils:Hu,ShortType:Rt,Skeleton:Fc,SkeletonHelper:xm,SkinnedMesh:Ic,Source:yi,Sphere:tr,SphereGeometry:Zu,Spherical:om,SphericalHarmonics3:cp,SplineCurve:$h,SpotLight:Qd,SpotLightHelper:fm,Sprite:vc,SpriteMaterial:rc,SrcAlphaFactor:P,SrcAlphaSaturateFactor:O,SrcColorFactor:R,StaticCopyUsage:In,StaticDrawUsage:wn,StaticReadUsage:Cn,StereoCamera:wp,StreamCopyUsage:Nn,StreamDrawUsage:Rn,StreamReadUsage:Ln,StringKeyframeTrack:Cd,SubtractEquation:S,SubtractiveBlending:v,TOUCH:n,TangentSpaceNormalMap:We,TetrahedronGeometry:Ju,Texture:bi,TextureLoader:Xd,TorusGeometry:Ku,TorusKnotGeometry:$u,Triangle:jr,TriangleFanDrawMode:ze,TriangleStripDrawMode:Be,TrianglesDrawMode:Fe,TubeGeometry:Qu,TwoPassDoubleSide:m,UVMapping:ot,Uint16BufferAttribute:ms,Uint32BufferAttribute:gs,Uint8BufferAttribute:us,Uint8ClampedBufferAttribute:ds,Uniform:Qp,UniformsGroup:em,UniformsLib:ga,UniformsUtils:Ks,UnsignedByteType:wt,UnsignedInt248Type:Ot,UnsignedIntType:Lt,UnsignedShort4444Type:Nt,UnsignedShort5551Type:Dt,UnsignedShortType:Ct,VSMShadowMap:h,Vector2:ti,Vector3:Ui,Vector4:Ei,VectorKeyframeTrack:Pd,VideoTexture:Rh,WebGL1Renderer:Kl,WebGL3DRenderTarget:Pi,WebGLArrayRenderTarget:Ri,WebGLCoordinateSystem:Bn,WebGLCubeRenderTarget:ra,WebGLMultipleRenderTargets:Li,WebGLRenderTarget:wi,WebGLRenderer:Jl,WebGLUtils:kl,WebGPUCoordinateSystem:zn,WireframeGeometry:td,WrapAroundEnding:Ne,ZeroCurvatureEnding:Ie,ZeroFactor:w,ZeroSlopeEnding:Ue,ZeroStencilOp:en,_SRGBAFormat:Fn,createCanvasElement:oi,sRGBEncoding:Ve};
 })();
 const canvas=document.getElementById('scene');
+const stage=document.getElementById('stage'),fallback=document.getElementById('fallback'),fbSvg=document.getElementById('fbSvg');
 const fName=document.getElementById('fName'),fType=document.getElementById('fType'),fArea=document.getElementById('fArea'),fView=document.getElementById('fView'),dayNight=document.getElementById('dayNight'),spin=document.getElementById('spin');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0xbfe3ff);
-const camera=new THREE.PerspectiveCamera(45,1,.1,200);
-let theta=.7,phi=1.08,radius=38,target=new THREE.Vector3(0,9,0),auto=false,spinTo=null,night=false;
-const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.position.set(18,30,12);scene.add(sun);
-scene.add(new THREE.AmbientLight(0xffffff,.85));
-const world=new THREE.Group();scene.add(world);
-const mat=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.08});
-const box=(w,h,d,c,x=0,y=0,z=0,parent=world)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);parent.add(m);return m};
-// ground + podium
-box(42,.6,34,0x9db98a,0,-.3,0); box(24,1.2,18,0xe8e0cc,0,.6,0);
-// pool, gym, garden
-const pool=box(9,.35,6,0x27b6e8,-13,1.05,6); box(9.6,.5,6.6,0xffffff,-13,.8,6);
-const gym=box(8,3,7,0x33415f,13,2.4,6); box(8.4,.35,7.4,0xd4af5f,13,4.05,6);
-const garden=new THREE.Group();garden.position.set(13,1.2,-7);world.add(garden);
-box(10,.3,7,0x4d9b57,0,0,0,garden);
-for(let i=0;i<9;i++){const x=-4+(i%3)*4,z=-2+Math.floor(i/3)*2;
- const t=new THREE.Mesh(new THREE.ConeGeometry(.9,2.6,8),mat(0x2e7d46));t.position.set(x,1.6,z);garden.add(t);
- const tr=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.9),mat(0x7a5230));tr.position.set(x,.5,z);garden.add(tr);}
-// tower floors
-const floors=[],floorData=[
+const floorData=[
 ['Ground — Lobby & Amenities','Lobby, Pool, Gym, Garden','—','Garden & Pool'],
 ['Floor 1 — 1 Bedroom','1 Bed Apartment','780 sq ft','Podium View'],
 ['Floor 2 — 1 Bedroom','1 Bed Apartment','820 sq ft','Garden View'],
@@ -135,81 +160,131 @@ const floors=[],floorData=[
 ['Floor 6 — 3 Bedroom','3 Bed Apartment','1,640 sq ft','Skyline View'],
 ['Floor 7 — Penthouse','Penthouse','2,400 sq ft','360° Skyline'],
 ['Roof — Sky Deck','Sky Deck & Lounge','—','Full Skyline']];
-for(let i=0;i<9;i++){
- const g=new THREE.Group();const y=2+i*2.05;g.position.y=y;world.add(g);
- const body=box(i===8?8:11,1.85,i===8?7:9,i%2?0xf2ead9:0xe3d7bd,0,0,0,g);
- // glass band
- const glass=new THREE.Mesh(new THREE.BoxGeometry(11.06,.85,9.06),
-   new THREE.MeshStandardMaterial({color:0x7fc4e8,roughness:.15,metalness:.35,emissive:0x000000}));
- if(i<8)g.add(glass);
- box(11.5,.22,9.5,0xd4af5f,0,1.02,0,g);
- floors.push({g,body,glass});
-}
-box(3,2.4,3,0x33415f,0,21.2,0); // crown
-const beacon=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),new THREE.MeshBasicMaterial({color:0xff4444}));
-beacon.position.y=22.8;world.add(beacon);
-// neighbouring blocks + road
-[[-19,-9,7],[19,-11,9],[-18,11,5]].forEach(([x,z,h])=>box(6,h,6,0xcbd5e1,x,h/2,z));
-box(42,.08,4,0x475569,0,.05,14);
-for(let x=-18;x<=18;x+=4)box(2,.1,.25,0xffffff,x,.12,14);
-
-let selected=-1;
+let theta=.7,phi=1.12,radius=40,auto=false,spinTo=null,night=false,selected=0;
+/* Floor select works with or without WebGL */
+let glFloors=[];
 function selectFloor(i){
- selected=i;
- floors.forEach((f,j)=>{const on=j===i;
-   f.body.material=mat(on?0xd4af5f:(j%2?0xf2ead9:0xe3d7bd));
-   if(f.glass)f.glass.material.emissive=new THREE.Color(on?0x664400:(night?0x332200:0x000000));});
- const d=floorData[i];
+ selected=i;const d=floorData[i];
  fName.textContent=d[0];fType.textContent=d[1];fArea.textContent=d[2];fView.textContent=d[3];
  document.querySelectorAll('#floors button').forEach((b,j)=>b.classList.toggle('active',j===i));
- target.y=2+i*2.05;
+ document.querySelectorAll('.fb-floor').forEach((f,j)=>f.classList.toggle('selected',j===i));
+ glFloors.forEach((f,j)=>{const on=j===i;
+   if(f.body&&window.__mat)f.body.material=window.__mat(on?0xd4af5f:(j%2?0xf2ead9:0xe3d7bd));
+   if(f.glass)f.glass.material.emissive=new THREE.Color(on?0x664400:(night?0x332200:0x000000));});
+ if(window.__target)window.__target.y=(i===0?9:2+i*2.05);
 }
 const fc=document.getElementById('floors');
 floorData.forEach((d,i)=>{const b=document.createElement('button');
  b.textContent=i===0?'G':i===8?'Roof':String(i);b.onclick=()=>selectFloor(i);fc.appendChild(b);});
-selectFloor(0);target.set(0,9,0);
-
-dayNight.onclick=()=>{night=!night;
- scene.background=new THREE.Color(night?0x0b1630:0xbfe3ff);
- sun.intensity=night?.55:2.6;sun.color=new THREE.Color(night?0x9db8ff:0xffffff);
- floors.forEach((f,j)=>{if(f.glass)f.glass.material.emissive=new THREE.Color(j===selected?0x664400:(night?0x553a00:0x000000));});
+selectFloor(0);
+function paintFallback(){
+ const rot=Math.sin(theta)*16,scale=Math.max(.78,Math.min(1.18,40/radius));
+ fbSvg.style.transform=`rotateY(${rot}deg) scale(${scale})`;
+}
+/* Optional WebGL layer — fallback stays visible until real pixels are verified */
+let renderer=null,scene=null,camera=null,sun=null,poolMesh=null,beacon=null,target=null,webglOK=false;
+try{
+ renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ renderer.setClearColor(0xbfe3ff,1);
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xbfe3ff);
+ camera=new THREE.PerspectiveCamera(45,1,.1,220);
+ target=new THREE.Vector3(0,9,0);window.__target=target;
+ sun=new THREE.DirectionalLight(0xffffff,2.6);sun.position.set(18,30,12);scene.add(sun);
+ scene.add(new THREE.AmbientLight(0xffffff,.95));
+ const world=new THREE.Group();scene.add(world);
+ const mat=(c,r=.75)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:.08});
+ window.__mat=mat;
+ const box=(w,h,d,c,x=0,y=0,z=0,parent=world)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c));m.position.set(x,y,z);parent.add(m);return m};
+ box(42,.6,34,0x9db98a,0,-.3,0);box(24,1.2,18,0xe8e0cc,0,.6,0);
+ poolMesh=box(9,.35,6,0x27b6e8,-13,1.05,6);box(9.6,.5,6.6,0xffffff,-13,.8,6);
+ box(8,3,7,0x33415f,13,2.4,6);box(8.4,.35,7.4,0xd4af5f,13,4.05,6);
+ const garden=new THREE.Group();garden.position.set(13,1.2,-7);world.add(garden);
+ box(10,.3,7,0x4d9b57,0,0,0,garden);
+ for(let i=0;i<9;i++){const x=-4+(i%3)*4,z=-2+Math.floor(i/3)*2;
+  const t=new THREE.Mesh(new THREE.ConeGeometry(.9,2.6,8),mat(0x2e7d46));t.position.set(x,1.6,z);garden.add(t);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.14,.18,.9),mat(0x7a5230));tr.position.set(x,.5,z);garden.add(tr);}
+ for(let i=0;i<9;i++){
+  const g=new THREE.Group();g.position.y=2+i*2.05;world.add(g);
+  const body=box(i===8?8:11,1.85,i===8?7:9,i%2?0xf2ead9:0xe3d7bd,0,0,0,g);
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(11.06,.85,9.06),
+    new THREE.MeshStandardMaterial({color:0x7fc4e8,roughness:.15,metalness:.35,emissive:0x000000}));
+  if(i<8)g.add(glass);
+  box(11.5,.22,9.5,0xd4af5f,0,1.02,0,g);
+  glFloors.push({g,body,glass});
+ }
+ box(3,2.4,3,0x33415f,0,21.2,0);
+ beacon=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),new THREE.MeshBasicMaterial({color:0xff4444}));
+ beacon.position.y=22.8;world.add(beacon);
+ [[-19,-9,7],[19,-11,9],[-18,11,5]].forEach(([x,z,h])=>box(6,h,6,0xcbd5e1,x,h/2,z));
+ box(42,.08,4,0x475569,0,.05,14);
+ for(let x=-18;x<=18;x+=4)box(2,.1,.25,0xffffff,x,.12,14);
+ selectFloor(selected);target.set(0,9,0);
+}catch(e){renderer=null;console.warn('WebGL unavailable, using 2.5D fallback',e);}
+function resize(){
+ const w=Math.max(320,stage.clientWidth||innerWidth),h=Math.max(420,stage.clientHeight||560);
+ if(renderer&&camera){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+}
+addEventListener('resize',resize);resize();requestAnimationFrame(resize);setTimeout(resize,300);
+function verifyWebGL(){
+ if(!renderer||webglOK)return;
+ try{
+  const gl=renderer.getContext(),w=gl.drawingBufferWidth,h=gl.drawingBufferHeight;
+  if(!w||!h)return;
+  const px=new Uint8Array(4);let nonSky=0,total=0;
+  for(let y=Math.floor(h*.15);y<h*.9;y+=Math.max(8,Math.floor(h/40)))
+   for(let x=Math.floor(w*.2);x<w*.85;x+=Math.max(8,Math.floor(w/40))){
+    gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);total++;
+    const sky=Math.abs(px[0]-191)<18&&Math.abs(px[1]-227)<18&&Math.abs(px[2]-255)<18;
+    if(px[3]>0&&!sky)nonSky++;
+   }
+  if(total&&nonSky/total>.04){webglOK=true;fallback.classList.add('webgl-ok');}
+ }catch(e){/* keep fallback */}
+}
+dayNight.onclick=()=>{night=!night;stage.classList.toggle('night',night);
+ document.getElementById('fbSun').setAttribute('fill',night?'#e8eefc':'#ffd66b');
+ if(scene)scene.background=new THREE.Color(night?0x0b1630:0xbfe3ff);
+ if(renderer)renderer.setClearColor(night?0x0b1630:0xbfe3ff,1);
+ if(sun){sun.intensity=night?.55:2.6;sun.color=new THREE.Color(night?0x9db8ff:0xffffff);}
+ selectFloor(selected);
  dayNight.textContent=night?'☀️ Day View':'🌙 Night View';dayNight.classList.toggle('active',night);};
 spin.onclick=()=>spinTo=theta+Math.PI*2;
-autoBtnInit();
-function autoBtnInit(){const b=document.getElementById('auto');b.onclick=()=>{auto=!auto;b.classList.toggle('active',auto)}}
-const views={pool:[-13,2,6],gym:[13,3,6],garden:[13,2,-7],tower:[0,7,0]};
+document.getElementById('auto').onclick=e=>{auto=!auto;e.currentTarget.classList.toggle('active',auto)};
+const views={pool:[-13,2,6],gym:[13,3,6],garden:[13,2,-7],tower:[0,9,0]};
 document.querySelectorAll('[data-amen]').forEach(b=>b.onclick=()=>{
- const v=views[b.dataset.amen];target.set(v[0],v[1],v[2]);radius=b.dataset.amen==='tower'?34:22;
- document.querySelectorAll('[data-amen]').forEach(x=>x.classList.toggle('active',x===b));});
-
-// drag rotate + zoom
+ const v=views[b.dataset.amen];if(target)target.set(v[0],v[1],v[2]);
+ radius=b.dataset.amen==='tower'?40:24;
+ document.querySelectorAll('[data-amen]').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.fb-amen').forEach(x=>x.classList.toggle('active',x.id==='fb-'+b.dataset.amen));
+ paintFallback();});
 let drag=null,pinch=0;
-canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};try{canvas.setPointerCapture(e.pointerId)}catch(_){}});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;
  theta-=(e.clientX-drag.x)*.008;phi=Math.min(1.45,Math.max(.35,phi-(e.clientY-drag.y)*.006));
- drag={x:e.clientX,y:e.clientY};spinTo=null;});
+ drag={x:e.clientX,y:e.clientY};spinTo=null;paintFallback();});
 canvas.addEventListener('pointerup',()=>drag=null);
-canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.min(55,Math.max(16,radius+e.deltaY*.03))},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.min(58,Math.max(16,radius+e.deltaY*.03));paintFallback();},{passive:false});
 canvas.addEventListener('touchmove',e=>{if(e.touches.length===2){
  const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
- if(pinch)radius=Math.min(55,Math.max(16,radius-(d-pinch)*.08));pinch=d;}},{passive:true});
+ if(pinch)radius=Math.min(58,Math.max(16,radius-(d-pinch)*.08));pinch=d;paintFallback();}},{passive:true});
 canvas.addEventListener('touchend',()=>pinch=0);
-// panorama drag
 const pano=document.getElementById('pano');let px=null,pos=50;
-pano.addEventListener('pointerdown',e=>{px=e.clientX;pano.setPointerCapture(e.pointerId)});
+pano.addEventListener('pointerdown',e=>{px=e.clientX;try{pano.setPointerCapture(e.pointerId)}catch(_){}});
 pano.addEventListener('pointermove',e=>{if(px===null)return;pos=Math.min(100,Math.max(0,pos-(e.clientX-px)*.12));px=e.clientX;
  pano.style.backgroundPosition=pos+'% 50%';});
 pano.addEventListener('pointerup',()=>px=null);
-
-function resize(){const r=canvas.getBoundingClientRect();const w=Math.max(320,r.width||canvas.clientWidth||innerWidth),h=Math.max(320,r.height||canvas.clientHeight||520);
- renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-addEventListener('resize',resize);resize();requestAnimationFrame(resize);setTimeout(resize,300);
-const clock=new THREE.Clock();
-(function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();
+paintFallback();
+const t0=performance.now();
+(function animate(){requestAnimationFrame(animate);const t=(performance.now()-t0)/1000;
  if(auto)theta+=.005;
  if(spinTo!==null){theta+=.035;if(theta>=spinTo)spinTo=null;}
- pool.position.y=1.05+Math.sin(t*2)*.04;beacon.visible=Math.sin(t*3)>0;
- camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),
-   target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));
- camera.lookAt(target);renderer.render(scene,camera);})();
+ if(auto||spinTo!==null)paintFallback();
+ if(renderer&&scene&&camera&&target){
+  if(poolMesh)poolMesh.position.y=1.05+Math.sin(t*2)*.04;
+  if(beacon)beacon.visible=Math.sin(t*3)>0;
+  camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),
+    target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));
+  camera.lookAt(target);renderer.render(scene,camera);
+  if(!webglOK&&t>.4)verifyWebGL();
+ }})();
 </script></body></html>
