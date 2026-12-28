@@ -8,9 +8,31 @@ html,body{height:100%;overflow:hidden;background:#101418}
 body{font-family:Georgia,'Times New Roman',serif;color:#fff}
 #stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;touch-action:none}
 /* interior behind */
-.room{position:absolute;inset:-3%;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);
- transition:opacity 1.4s ease,transform 9s cubic-bezier(.22,1,.36,1);will-change:opacity,transform,translate}
-.room.show{opacity:1;transform:scale(1.01)}
+.room{position:absolute;inset:-9%;background-size:cover;background-position:center;opacity:0;transform:scale(1.14);
+ transition:opacity 1.2s ease;will-change:opacity,transform,translate}
+.room.show{opacity:1;animation:walkA 19s ease-in-out infinite alternate}
+/* Walkthrough motion: slow continuous pan + push-in, like walking through
+   the room and looking around - every part shown in turn, no static 2D hold.
+   Direction varies per room (walkA/B/C). */
+@keyframes walkA{
+ 0%{transform:scale(1.13) translate(4.64%,1.89%) rotateY(-1.12deg)}
+ 30%{transform:scale(1.21) translate(0.87%,-0.81%) rotateY(-0.21deg)}
+ 58%{transform:scale(1.17) translate(-4.06%,1.49%) rotateY(0.98deg)}
+ 82%{transform:scale(1.26) translate(-1.74%,-2.16%) rotateY(0.42deg)}
+ 100%{transform:scale(1.20) translate(3.48%,-1.08%) rotateY(-0.84deg)}}
+@keyframes walkB{
+ 0%{transform:scale(1.20) translate(-4.35%,-1.35%) rotateY(1.05deg)}
+ 32%{transform:scale(1.14) translate(-0.58%,2.03%) rotateY(0.14deg)}
+ 60%{transform:scale(1.24) translate(3.77%,0.54%) rotateY(-0.91deg)}
+ 84%{transform:scale(1.16) translate(1.45%,-2.29%) rotateY(-0.35deg)}
+ 100%{transform:scale(1.27) translate(-3.19%,1.35%) rotateY(0.77deg)}}
+@keyframes walkC{
+ 0%{transform:scale(1.16) translate(0,2.4%)}
+ 30%{transform:scale(1.25) translate(4.06%,0.27%) rotateY(-0.98deg)}
+ 55%{transform:scale(1.15) translate(-0.87%,-2.70%) rotateY(0.21deg)}
+ 80%{transform:scale(1.22) translate(-4.35%,-0.54%) rotateY(1.05deg)}
+ 100%{transform:scale(1.18) translate(1.16%,2.43%) rotateY(-0.28deg)}}
+@media (prefers-reduced-motion:reduce){.room.show{animation:none;transform:scale(1.05)}}
 body.night .room{filter:brightness(.72) saturate(1.05) sepia(.18)}
 /* building photo, three photographic pieces */
 .piece{position:absolute;inset:0;will-change:transform,opacity,filter;
@@ -111,11 +133,10 @@ body.inRoom #sunBar{opacity:1;pointer-events:auto}
  background:linear-gradient(to right,#bfe3ff,#ffe9a8 35%,#ffb02e 75%,#ff7a1a)}
 #sunRange::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
  background:radial-gradient(circle,#fff6c9 0 32%,#ffd21f 55%,#ff9d00 100%);border:2px solid #fff3b0;
- box-shadow:0 0 16px 5px rgba(255,190,30,.75);cursor:pointer}
+ box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
 #sunRange::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#ffd21f;border:2px solid #fff3b0;
- box-shadow:0 0 16px 5px rgba(255,190,30,.75);cursor:pointer}
-#sunGlow{position:absolute;inset:0;z-index:18;pointer-events:none;opacity:0;transition:opacity .6s;mix-blend-mode:screen}
-body.inRoom #sunGlow{opacity:1}
+ box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+#sunGlow{display:none!important} /* sunlight rays/glow removed - slider changes light colour only */
 @media (max-width:480px){#sunBar{bottom:calc(env(safe-area-inset-bottom) + 196px)}
  .hotspot{font-size:10px;padding:4px 7px}#layoutCard{top:19%}}
 </style></head><body>
@@ -251,7 +272,9 @@ function markFloor(clientY,clientX){
  floorMark.classList.add('on');
 }
 function showRoom(i){pos=Math.max(0,Math.min(playlist.length-1,i));room=playlist[pos];
- roomEls.forEach((el,j)=>el.classList.toggle('show',open&&j===room));
+ roomEls.forEach((el,j)=>{const on=open&&j===room;el.classList.toggle('show',on);
+  if(on){el.style.animationName=['walkA','walkB','walkC'][room%3];
+   el.style.animationDuration=(17+(room%3)*3)+'s'}});
  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===pos));
  labelRoom.textContent=room===6?currentBalconyLabel:room===2?currentLiftLabel:ROOMS[room][0];
  descEl.textContent=descFor(room)}
@@ -339,17 +362,14 @@ function fmtTime(m){let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'PM':'AM';
  h=h%12;if(h===0)h=12;return h+':'+String(mm).padStart(2,'0')+' '+ap}
 function applySun(){const m=+sunRange.value,t=(m-420)/(1075-420);
  sunTime.textContent=fmtTime(m);
- sunNote.textContent=t<.25?'Morning sunlight enters the room':
+ sunNote.textContent=t<.25?'Soft morning light in the room':
   t<.55?'Bright midday light fills the room':
-  t<.82?'Warm afternoon sun across the floor':'Golden sunset glow in the room';
- const bright=(1.09-.17*t).toFixed(3),sep=(.10+.38*t*t).toFixed(3),
+  t<.82?'Warm afternoon light in the room':'Golden evening light in the room';
+ const bright=(1.06-.12*t).toFixed(3),sep=(.05+.26*t*t).toFixed(3),
   sat=(1.06+.22*t).toFixed(3);
  roomEls.forEach(el=>el.style.filter=
   `brightness(${bright}) sepia(${sep}) saturate(${sat}) contrast(1.03)`);
- const gx=Math.round(12+76*t),warm=t>.7?'255,122,26':'255,214,90';
- sunGlow.style.background=
-  `radial-gradient(circle at ${gx}% ${18+30*t}%,rgba(${warm},.42),rgba(${warm},.12) 34%,transparent 62%),`+
-  `linear-gradient(${100+70*t}deg,transparent 42%,rgba(${warm},.16) 58%,transparent 74%)`}
+ sunGlow.style.background='none'} /* no rays, no glow patch - colour only */
 sunRange.addEventListener('input',applySun);
 ['pointerdown','pointermove','pointerup','click'].forEach(ev=>
  document.getElementById('sunBar').addEventListener(ev,e=>e.stopPropagation()));
