@@ -14,6 +14,13 @@
 .info{position:absolute;left:18px;right:18px;bottom:52px;z-index:5;max-width:640px}
 .label{font:700 11px Arial;letter-spacing:2.5px;color:#ffb3ab;text-transform:uppercase}
 h1{font-size:34px;font-style:italic;font-weight:500;margin:5px 0 8px;text-shadow:0 2px 12px #000}
+#title.brand-drop{font-size:clamp(28px,8vw,34px);white-space:nowrap}
+@media(min-width:800px){#title.brand-drop{font-size:46px}}
+#title .drop-letter{display:inline-block;opacity:0;transform:translateY(-88vh) rotate(-7deg);animation:letterDrop .82s cubic-bezier(.22,1.35,.36,1) forwards;will-change:transform,opacity}
+#title .title-rest{display:inline-block;opacity:0;transform:translateY(-34px);animation:titleRest .65s ease-out forwards}
+@keyframes letterDrop{0%{opacity:0;transform:translateY(-88vh) rotate(-7deg)}18%{opacity:1}68%{opacity:1;transform:translateY(9px) rotate(1.5deg)}84%{opacity:1;transform:translateY(-4px) rotate(-.6deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes titleRest{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#title .drop-letter,#title .title-rest{animation:none;opacity:1;transform:none}}
 p{font:400 13.5px/1.55 Arial;text-shadow:0 1px 8px #000}
 .cta{display:inline-block;margin-top:13px;background:#25d366;color:#062b16;text-decoration:none;font:800 14px Arial;padding:12px 18px;border-radius:26px}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.45);color:#fff;font-size:24px;cursor:pointer}
@@ -35,9 +42,10 @@ const S=[{"img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQY
 const photo=document.getElementById('photo'),chips=document.getElementById('chips'),dots=document.getElementById('dots');
 S.forEach((s,n)=>{let b=document.createElement('button');b.className='chip';b.textContent=s.label;b.onclick=()=>go(n);chips.appendChild(b);
 let d=document.createElement('button');d.className='dot';d.onclick=()=>go(n);dots.appendChild(d);});
-function go(n){i=(n+S.length)%S.length;pan=target=0;vel=0;let s=S[i];photo.src=s.img;
+function renderTitle(text,animate){let el=document.getElementById('title');el.setAttribute('aria-label',text);el.textContent='';el.classList.toggle('brand-drop',!!animate);if(!animate||!text.startsWith('Tim Hortons')){el.textContent=text;return}let brand='Tim Hortons',rest=text.slice(brand.length);[...brand].forEach((ch,n)=>{let span=document.createElement('span');span.className='drop-letter';span.setAttribute('aria-hidden','true');span.style.animationDelay=(n*78)+'ms';span.textContent=ch===' '?'\u00a0':ch;el.appendChild(span)});if(rest){let span=document.createElement('span');span.className='title-rest';span.setAttribute('aria-hidden','true');span.style.animationDelay=(brand.length*78+180)+'ms';span.textContent=rest;el.appendChild(span)}}
+function go(n,animateTitle=false){i=(n+S.length)%S.length;pan=target=0;vel=0;let s=S[i];photo.src=s.img;
 document.getElementById('label').textContent='Tim Hortons · ADNOC · '+(i+1)+' / '+S.length;
-document.getElementById('title').textContent=s.title;document.getElementById('desc').textContent=s.desc;
+renderTitle(s.title,animateTitle);document.getElementById('desc').textContent=s.desc;
 document.getElementById('cta').style.display=i===S.length-1?'inline-block':'none';
 [...chips.children].forEach((c,n)=>c.classList.toggle('on',n===i));
 [...dots.children].forEach((c,n)=>c.classList.toggle('on',n===i));}
@@ -51,5 +59,5 @@ addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='Arrow
 function tick(now){let dt=Math.min(50,now-last);last=now;let m=maxPan();
 if(!drag){target+=vel;vel*=0.94;if(Math.abs(vel)<0.05){target+=dir*dt*0.012;if(target>m){target=m;dir=-1}if(target<-m){target=-m;dir=1}}target=Math.max(-m,Math.min(m,target))}
 pan+=(target-pan)*0.08;photo.style.transform='translateX(calc(-50% + '+pan+'px))';requestAnimationFrame(tick)}
-go(0);requestAnimationFrame(tick);
+go(0,true);requestAnimationFrame(tick);
 </script></body></html>
