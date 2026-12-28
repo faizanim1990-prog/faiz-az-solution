@@ -781,6 +781,31 @@ footer .f-note{margin-top:30px!important;line-height:1.65;max-width:640px}
   .hero-phone .phone-btn-vol-up{top:86px;height:36px}
   .hero-phone .phone-btn-vol-down{top:128px;height:36px}
 }
+
+/* Realtor demo */
+.realtor{background:linear-gradient(160deg,#0b1f35,#123a5e);color:#fff;border-radius:28px;padding:34px;margin:34px 0}
+.realtor h2{color:#fff}.realtor .eyebrow{color:#f3d894}
+.realtor p{color:#dbe7f3}.sample-note{background:rgba(243,216,148,.14);border:1px solid rgba(243,216,148,.5);border-radius:14px;padding:12px 16px;font-size:14px}
+.r-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:22px 0}
+.r-filters input,.r-filters select,.lead-form input,.lead-form select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid #cbd5e1;font:inherit;background:#fff;color:#0f172a}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.r-card{background:#fff;color:#0f172a;border-radius:20px;overflow:hidden}
+.r-card img{width:100%;height:180px;object-fit:cover;object-position:center top;display:block}
+.r-body{padding:18px}.r-body h3{margin:4px 0 8px}.r-price{font-weight:800;color:#0b6b3a;font-size:19px}
+.r-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.r-meta span{background:#eef4fb;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:600}
+.r-card a{font-weight:800;color:#0b5cad;text-decoration:none}
+.r-split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
+.r-panel{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:22px}
+.r-panel h3{color:#fff;margin-top:0}.r-panel li{margin:8px 0;color:#dbe7f3}
+.map{position:relative;height:260px;border-radius:16px;background:linear-gradient(135deg,#dcefe2,#cfe4f7 55%,#f7ecd2);overflow:hidden;color:#123}
+.map:before,.map:after{content:"";position:absolute;background:rgba(255,255,255,.75)}
+.map:before{left:0;right:0;top:48%;height:22px;transform:rotate(-7deg)}
+.map:after{top:0;bottom:0;left:56%;width:20px;transform:rotate(9deg)}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-100%);background:#0b1f35;color:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;bottom:-14px;border:7px solid transparent;border-top:10px solid #0b1f35;transform:translateX(-50%)}
+.lead-form{display:grid;gap:12px}.book-big{display:block;text-align:center;background:#16a34a;color:#fff!important;padding:17px;border-radius:16px;font-size:19px;font-weight:900;text-decoration:none;margin-top:22px}
+@media(max-width:900px){.r-grid{grid-template-columns:repeat(2,1fr)}.r-filters{grid-template-columns:1fr 1fr}.r-split{grid-template-columns:1fr}}
+@media(max-width:560px){.realtor{padding:22px}.r-grid,.r-filters{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1307,6 +1332,93 @@ footer .f-note{margin-top:30px!important;line-height:1.65;max-width:640px}
     </div>
   </section>
 
+
+  <!-- REALTOR DEMO -->
+  <section id="realtor-demo" class="realtor" aria-label="Interactive property listing demo">
+    <span class="eyebrow">Real Estate Demo</span>
+    <h2>Property Listings, Presented Like a Realtor</h2>
+    <p>Search sample homes, check the full details, see the location and nearby places, then book a viewing on WhatsApp — the complete listing experience your buyers expect.</p>
+    <p class="sample-note"><strong>Sample demo concept:</strong> every listing, size, location and payment example below is sample content for presentation only — not a real property for sale, and no client reviews are shown. Your real listings, prices and photos replace this sample.</p>
+
+    <div class="r-filters" role="search">
+      <input id="rSearch" type="search" placeholder="Search sample listings…" aria-label="Search sample listings">
+      <select id="rArea" aria-label="Filter by area"><option value="">All areas</option><option>Abu Dhabi</option><option>Dubai</option><option>Sharjah</option></select>
+      <select id="rBeds" aria-label="Filter by bedrooms"><option value="">Any bedrooms</option><option value="1">1 bed</option><option value="2">2 beds</option><option value="3">3 beds</option><option value="4">4+ beds</option></select>
+      <select id="rType" aria-label="Filter by type"><option value="">All types</option><option>Apartment</option><option>Villa</option><option>Penthouse</option></select>
+    </div>
+    <p id="rCount" aria-live="polite"></p>
+    <div class="r-grid" id="rGrid">
+      <article class="r-card" data-area="Abu Dhabi" data-beds="3" data-type="Apartment" data-search="sample residence tower abu dhabi apartment balcony">
+        <img src="property-website-cover.jpg" alt="Sample flat layout"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample Residence — Tower Apartment</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>3 Beds</span><span>3 Baths</span><span>1,850 sqft</span><span>Balcony</span></div>
+        <p>Sample payment plan: flexible instalments available on request. Tap any floor in the live demo to see the layout and every room.</p>
+        <a href="https://faizanim1990-prog.github.io/faiz-az-solution/property-3d/?v=24" target="_blank" rel="noopener">Open Interactive Demo →</a></div></article>
+      <article class="r-card" data-area="Dubai" data-beds="4" data-type="Villa" data-search="sample luxury villa dubai garden pool">
+        <img src="villa-cover.jpg" alt="Sample luxury villa"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample Luxury Villa</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>4 Beds</span><span>5 Baths</span><span>4,200 sqft</span><span>Private Garden</span></div>
+        <p>Sample payment plan: down payment and instalment options explained on WhatsApp before any viewing is confirmed.</p>
+        <a href="#book-viewing">Book a Viewing →</a></div></article>
+      <article class="r-card" data-area="Dubai" data-beds="2" data-type="Apartment" data-search="sample apartment dubai kitchen balcony">
+        <img src="apartment-cover.jpg" alt="Sample apartment interior"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample Family Apartment</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>2 Beds</span><span>2 Baths</span><span>1,240 sqft</span><span>Modular Kitchen</span></div>
+        <p>Sample payment plan: monthly instalment example shared on request, matched to the buyer budget.</p>
+        <a href="#book-viewing">Book a Viewing →</a></div></article>
+      <article class="r-card" data-area="Abu Dhabi" data-beds="1" data-type="Apartment" data-search="sample one bed abu dhabi starter home">
+        <img src="property-cover.jpg" alt="Sample one bedroom apartment"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample One-Bedroom Home</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>1 Bed</span><span>1 Bath</span><span>760 sqft</span><span>City View</span></div>
+        <p>Sample payment plan: starter-home instalments on request, with full charges explained in writing.</p>
+        <a href="#book-viewing">Book a Viewing →</a></div></article>
+      <article class="r-card" data-area="Sharjah" data-beds="3" data-type="Apartment" data-search="sample sharjah apartment family">
+        <img src="real-estate-cover.jpg" alt="Sample Sharjah apartment"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample Sharjah Family Apartment</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>3 Beds</span><span>2 Baths</span><span>1,610 sqft</span><span>Kids Room</span></div>
+        <p>Sample payment plan: family budget options on request — price confirmed only for a real listing.</p>
+        <a href="#book-viewing">Book a Viewing →</a></div></article>
+      <article class="r-card" data-area="Dubai" data-beds="4" data-type="Penthouse" data-search="sample penthouse dubai skyline terrace">
+        <img src="property-website-cover.jpg" alt="Sample penthouse layout"><div class="r-body"><span class="tag">Sample Listing</span>
+        <h3>Sample Skyline Penthouse</h3><div class="r-price">Price on Request</div>
+        <div class="r-meta"><span>4 Beds</span><span>4 Baths</span><span>3,480 sqft</span><span>Private Terrace</span></div>
+        <p>Sample payment plan: premium instalment structure on request, with viewing by appointment.</p>
+        <a href="https://faizanim1990-prog.github.io/faiz-az-solution/property-3d/?v=24" target="_blank" rel="noopener">Open Interactive Demo →</a></div></article>
+    </div>
+
+    <div class="r-split">
+      <div class="r-panel">
+        <h3>Location &amp; Nearby — Sample</h3>
+        <div class="map" aria-label="Sample location map">
+          <span class="pin" style="left:52%;top:52%">Sample Residence</span>
+          <span class="pin" style="left:24%;top:30%">School · 5 min</span>
+          <span class="pin" style="left:78%;top:28%">Mall · 8 min</span>
+          <span class="pin" style="left:72%;top:78%">Metro · 6 min</span>
+          <span class="pin" style="left:25%;top:80%">Park · 4 min</span>
+        </div>
+        <ul><li>Sample area guide with school, mall, metro and park distances.</li>
+        <li>Your real project map pin and nearby places replace this sample.</li>
+        <li>Buyers see the location story before they message you.</li></ul>
+      </div>
+      <div class="r-panel" id="book-viewing">
+        <h3>Book a Viewing</h3>
+        <p>Tell us what you are looking for. This form opens WhatsApp with your details ready to send — no account, no spam.</p>
+        <form class="lead-form" id="leadForm">
+          <input name="name" required placeholder="Your name" autocomplete="name">
+          <input name="phone" required placeholder="WhatsApp number" autocomplete="tel">
+          <select name="interest" aria-label="I am interested in"><option>Sample Residence — Tower Apartment</option><option>Sample Luxury Villa</option><option>Sample Family Apartment</option><option>Sample One-Bedroom Home</option><option>Sample Sharjah Family Apartment</option><option>Sample Skyline Penthouse</option><option>My own property listing</option></select>
+          <select name="budget" aria-label="Budget"><option>Budget: Price on request</option><option>Under AED 500,000</option><option>AED 500,000 – 1,000,000</option><option>AED 1,000,000 – 2,000,000</option><option>Above AED 2,000,000</option></select>
+          <button class="book-big" type="submit" style="border:0;cursor:pointer;width:100%">Book Viewing on WhatsApp</button>
+        </form>
+      </div>
+    </div>
+    <div class="r-panel" style="margin-top:24px">
+      <h3>Honest Presentation, No Fake Trust</h3>
+      <p>This is a sample demo concept — it does not claim sold properties, client names or reviews. When your real project is added, it carries your real price, payment plan, floor sizes, map, photos and viewing times, so buyers trust what they see and enquire with confidence.</p>
+      <a class="book-big" href="https://wa.me/971543102574?text=Assalamualaikum%2C%20I%20want%20an%20interactive%20property%20listing%20website%20like%20your%20sample%20demo." target="_blank" rel="noopener">Get This Listing Style for My Property</a>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process">
     <div class="sec-head">
@@ -1442,6 +1554,21 @@ footer .f-note{margin-top:30px!important;line-height:1.65;max-width:640px}
 </script>
 <script>
 document.querySelectorAll('[data-sys]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-sys');document.querySelectorAll('[data-sys]').forEach(function(b){var on=b.getAttribute('data-sys')===key;b.classList.toggle('active',on&&b.classList.contains('sys-mod'));b.classList.toggle('on',on&&b.parentElement.classList.contains('dash-tabs'));if(b.classList.contains('sys-mod'))b.setAttribute('aria-pressed',on);});document.querySelectorAll('[data-panel]').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-panel')===key);});document.getElementById('sys-detail').scrollIntoView({behavior:'smooth',block:'nearest'});});});
+</script>
+
+<script>
+(function(){
+ var cards=[].slice.call(document.querySelectorAll('.r-card'));
+ var q=document.getElementById('rSearch'),area=document.getElementById('rArea'),beds=document.getElementById('rBeds'),type=document.getElementById('rType'),count=document.getElementById('rCount');
+ function filter(){var n=0;cards.forEach(function(c){
+   var ok=(!q.value||c.dataset.search.indexOf(q.value.toLowerCase())>-1)&&(!area.value||c.dataset.area===area.value)&&(!type.value||c.dataset.type===type.value)&&(!beds.value||(beds.value==='4'?+c.dataset.beds>=4:+c.dataset.beds===+beds.value));
+   c.style.display=ok?'':'none';if(ok)n++;});
+  count.textContent=n+' sample listing'+(n===1?'':'s')+' shown';}
+ [q,area,beds,type].forEach(function(el){el.addEventListener('input',filter);el.addEventListener('change',filter);});filter();
+ document.getElementById('leadForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);
+  var msg='Assalamualaikum, I want to book a viewing.\nName: '+f.get('name')+'\nWhatsApp: '+f.get('phone')+'\nInterested in: '+f.get('interest')+'\n'+f.get('budget');
+  window.open('https://wa.me/971543102574?text='+encodeURIComponent(msg),'_blank');});
+})();
 </script>
 </body>
 </html>
