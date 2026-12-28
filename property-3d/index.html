@@ -130,6 +130,19 @@ body.inRoom .navBtn{opacity:.9;pointer-events:auto}
 @media (max-width:480px){#panoHint{bottom:calc(env(safe-area-inset-bottom) + 204px)}
  .hotspot{font-size:10px;padding:4px 7px}#layoutCard{top:7%}}
 @media (min-aspect-ratio:1/1){#layoutCard{top:3%;width:min(97vw,calc(80vh * 1.5))}}
+
+#detailsBtn{position:absolute;left:18px;top:calc(env(safe-area-inset-top) + 52px);z-index:45;background:#16a34a;color:#fff;border:0;border-radius:999px;padding:11px 16px;font:700 14px Arial;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#details{position:fixed;inset:0;z-index:80;background:rgba(5,15,26,.72);display:none;overflow:auto;padding:18px}
+#details.open{display:block}
+.d-card{max-width:680px;margin:24px auto;background:#fff;color:#0f172a;border-radius:24px;padding:26px;font-family:Arial,Helvetica,sans-serif}
+.d-card h2{font-family:Georgia,serif;margin:6px 0}.d-price{font-size:24px;font-weight:900;color:#0b6b3a}
+.d-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.d-meta span{background:#eef4fb;padding:7px 11px;border-radius:999px;font-weight:700;font-size:13px}
+.d-map{position:relative;height:210px;border-radius:16px;background:linear-gradient(135deg,#dcefe2,#cfe4f7 55%,#f7ecd2);overflow:hidden;margin:14px 0}
+.d-pin{position:absolute;transform:translate(-50%,-100%);background:#0b1f35;color:#fff;padding:6px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.d-card input,.d-card select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:12px;margin:6px 0;font:inherit}
+.d-book{width:100%;background:#16a34a;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer;margin-top:10px}
+.d-close{float:right;border:0;background:#eef4fb;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.d-note{background:#fff7dd;border:1px solid #ecd28a;padding:12px;border-radius:12px;font-size:14px}
 </style></head><body>
 <div id="stage">
   <div id="rooms"></div>
@@ -147,6 +160,34 @@ body.inRoom .navBtn{opacity:.9;pointer-events:auto}
 <div id="panoHint">Drag to look around the room</div>
 <button class="navBtn" id="prevRoom" aria-label="Previous room">&#8249;</button>
 <button class="navBtn" id="nextRoom" aria-label="Next room">&#8250;</button>
+
+<button id="detailsBtn" type="button">Details &amp; Book Viewing</button>
+<div id="details" role="dialog" aria-modal="true" aria-label="Sample listing details and book viewing">
+ <div class="d-card">
+  <button class="d-close" id="detailsClose" aria-label="Close details">&times;</button>
+  <small>SAMPLE DEMO LISTING</small>
+  <h2>Sample Residence — Tower Apartment</h2>
+  <div class="d-price">Price on Request</div>
+  <p>Sample payment plan: flexible instalments and down-payment options explained on WhatsApp. This is a sample demo concept, not a real property for sale — your real price and payment plan replace this sample.</p>
+  <div class="d-meta"><span>3 Beds</span><span>3 Baths</span><span>1,850 sqft</span><span>Balcony</span><span>Kids Room</span><span>Pool · Gym · Garden</span></div>
+  <h3>Location &amp; Nearby — Sample</h3>
+  <div class="d-map">
+    <span class="d-pin" style="left:52%;top:55%">Sample Residence</span>
+    <span class="d-pin" style="left:24%;top:32%">School · 5 min</span>
+    <span class="d-pin" style="left:78%;top:30%">Mall · 8 min</span>
+    <span class="d-pin" style="left:72%;top:80%">Metro · 6 min</span>
+    <span class="d-pin" style="left:25%;top:82%">Park · 4 min</span>
+  </div>
+  <p class="d-note">Honest sample label: no fake reviews, sold claims or client names are shown. Real listings carry real details only.</p>
+  <h3>Book a Viewing</h3>
+  <form id="viewForm">
+    <input name="name" required placeholder="Your name" autocomplete="name">
+    <input name="phone" required placeholder="WhatsApp number" autocomplete="tel">
+    <select name="budget"><option>Budget: Price on request</option><option>Under AED 500,000</option><option>AED 500,000 – 1,000,000</option><option>AED 1,000,000 – 2,000,000</option><option>Above AED 2,000,000</option></select>
+    <button class="d-book" type="submit">Book Viewing on WhatsApp</button>
+  </form>
+ </div>
+</div>
 <button id="back">&larr; Building</button>
 <button id="mode" aria-label="Day / night"></button>
 <script>
@@ -420,4 +461,14 @@ addEventListener('keydown',e=>{if(e.repeat)return;
  if(open&&e.key==='ArrowRight')navigate(1);
  if(open&&e.key==='ArrowLeft')navigate(-1)});
 setTimeout(()=>{if(!open&&!document.body.classList.contains('open'))hint.style.opacity='.75'},6000);
-</script></body></html>
+</script>
+<script>
+(function(){var d=document.getElementById('details');
+document.getElementById('detailsBtn').addEventListener('click',function(e){e.stopPropagation();d.classList.add('open');});
+document.getElementById('detailsClose').addEventListener('click',function(){d.classList.remove('open');});
+d.addEventListener('click',function(e){if(e.target===d)d.classList.remove('open');});
+document.getElementById('viewForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);
+var msg='Assalamualaikum, I want to book a viewing for the Sample Residence demo listing.\nName: '+f.get('name')+'\nWhatsApp: '+f.get('phone')+'\n'+f.get('budget');
+window.open('https://wa.me/971543102574?text='+encodeURIComponent(msg),'_blank');});})();
+</script>
+</body></html>
