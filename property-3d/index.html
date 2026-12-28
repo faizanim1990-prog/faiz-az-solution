@@ -44,16 +44,22 @@ body.open .piece{pointer-events:none}
  padding:3px 8px;border-radius:20px}
 body.open #floorMark{opacity:0!important}
 /* tiny text only */
-#hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:30;text-align:center;
+#hint{display:none;position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:30;text-align:center;
  font-size:13px;font-style:italic;letter-spacing:.14em;color:rgba(255,255,255,.92);
  text-shadow:0 1px 14px rgba(0,0,0,.65);transition:opacity 1s ease;pointer-events:none}
 #hint.gone{opacity:0}
 body.open #hint{display:none!important;opacity:0!important;visibility:hidden}
-#label{position:absolute;left:22px;bottom:calc(env(safe-area-inset-bottom) + 44px);z-index:30;pointer-events:none;
- opacity:0;transition:opacity 1.2s ease;text-shadow:0 1px 14px rgba(0,0,0,.7)}
-body.open #label{opacity:1}
-#label .floor{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.75)}
-#label .roomName{font-size:21px;font-style:italic;margin-top:3px}
+#scrim{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:28;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.28) 38%,rgba(0,0,0,.78) 100%)}
+#label{position:absolute;left:22px;right:22px;bottom:calc(env(safe-area-inset-bottom) + 40px);z-index:30;pointer-events:none;
+ max-width:640px;opacity:1;transition:opacity 1.2s ease;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+#label .floor{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:rgba(243,216,148,.92)}
+#label .roomName{font-size:23px;font-style:italic;margin-top:3px;line-height:1.15}
+#label .desc{font-family:Arial,Helvetica,sans-serif;font-size:13.5px;line-height:1.5;letter-spacing:.01em;
+ color:rgba(255,255,255,.94);margin-top:7px;max-width:600px}
+@media (max-width:480px){#label{left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 38px)}
+ #label .roomName{font-size:21px}#label .desc{font-size:13px;line-height:1.48}}
+@media (max-height:640px){#label .desc{font-size:12.5px;line-height:1.42}#label .roomName{font-size:19px}}
 #dots{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:30;text-align:center;
  opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 body.open #dots{opacity:.85}
@@ -68,7 +74,7 @@ body.open #back{opacity:.92;pointer-events:auto}
 #sample{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:30;font-size:10px;
  letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);text-shadow:0 1px 10px rgba(0,0,0,.6);pointer-events:none}
 body.open #sample{display:none}
-#cta{position:absolute;right:18px;bottom:calc(env(safe-area-inset-bottom) + 46px);z-index:30;font-size:11px;letter-spacing:.08em;
+#cta{position:absolute;right:18px;top:calc(env(safe-area-inset-top) + 58px);z-index:30;font-size:11px;letter-spacing:.08em;
  color:rgba(255,255,255,.78);text-decoration:none;text-shadow:0 1px 10px rgba(0,0,0,.75);opacity:0;transition:opacity 1.2s}
 body.open #cta{opacity:1}
 </style></head><body>
@@ -77,9 +83,9 @@ body.open #cta{opacity:1}
   <div class="piece" id="below"><img class="day"><img class="night"></div>
   <div class="piece" id="above"><img class="day"><img class="night"></div>
   <div class="piece" id="band"><img class="day"><img class="night"></div>
-  <div id="floorMark"><span></span></div><div id="vig"></div><div id="grain"></div>
+  <div id="floorMark"><span></span></div><div id="vig"></div><div id="grain"></div><div id="scrim"></div>
   <div id="hint">Tap a floor to step inside</div>
-  <div id="label"><div class="floor"></div><div class="roomName"></div></div>
+  <div id="label"><div class="floor">Sample Residence</div><div class="roomName">Tap a Floor to Step Inside</div><p class="desc" id="desc"></p></div>
   <div id="dots"></div>
   <div id="sample">Sample</div>
   <a id="cta" href="https://wa.me/971543102574" target="_blank" rel="noopener">Trial AED 150 &middot; WhatsApp</a>
@@ -115,6 +121,51 @@ const STYLE_SETS=[
  {max:18,name:'Charcoal Residence',lift:'LIFT_CHARCOAL', hall:'CH_HALL', kitchen:'CH_KITCHEN', bedroom:'CH_BED',  balcony:'CH_BALC', kids:'CH_KIDS', bath:'CH_BATH',  balconyLabel:'Balcony \u2014 Skyline View'},
  {max:19,name:'Emerald Penthouse', lift:'LIFT_EMERALD',  hall:'HALL3',   kitchen:'EM_KITCHEN', bedroom:'EM_BED',  balcony:'EM_BALC', kids:'EM_KIDS', bath:'EM_BATH',  balconyLabel:'Private Terrace \u2014 Skyline View'}];
 let currentBalconyLabel='Balcony View',currentLiftLabel='Lift Lobby';
+/* Every shot carries a short selling description (3-4 sentences) so
+   visitors read while they look. Balcony copy follows the floor height,
+   and residence scenes open with their own style line. */
+const BUILDING_DESC="A striking residential tower rises above a landscaped podium in the heart of the city. Every floor opens to its own styled residence, from calm lower homes to skyline penthouses above. Amenities, reception and rooftop terraces complete a lifestyle made for modern families. Tap any floor to step inside and walk through the home.";
+const DESC={
+0:"The journey begins at a grand entry gate framed by greenery and a sweeping driveway. A glass-fronted lobby glows ahead, promising a warm welcome home. Security and privacy are built into every arrival, day and night. This is an entrance that makes a lasting first impression.",
+1:"Step into a marble reception where soft lighting and lounge seating set a calm, premium tone. A dedicated concierge desk is ready to assist residents and guests at any hour. Elegant finishes and pendant lights give the space a hotel-like welcome. It is the perfect first room of the building.",
+2:"Two polished lift doors wait in a quiet, marble-lined lobby. Soft lighting and clean lines keep every arrival calm and unhurried. From here, your residence is only moments away. Swipe to continue into the home.",
+3:"A spacious living hall welcomes you with a generous sofa, a feature TV wall and room to gather. Large windows pour in natural light and open the space to the view outside. The dining area sits beside it, made for family meals and entertaining guests. This is the heart of the home, designed for everyday luxury.",
+4:"The designer kitchen pairs elegant cabinetry with a marble island made for cooking and conversation. Premium finishes and smart storage keep the space beautiful and practical. The adjoining dining setting turns every meal into an occasion. Morning coffee or a family dinner, this kitchen handles it all with style.",
+5:"The master bedroom is a calm retreat with a plush bed, soft lighting and a serene colour palette. Floor-to-ceiling windows frame the view and fill the room with morning light. Generous wardrobe space keeps everything organised and out of sight. End every day in comfort and wake up to the city.",
+6:"Step out onto your private balcony and take in the open air. The view stretches across the city, changing beautifully from morning to sunset. It is the perfect spot for coffee, quiet evenings and fresh breeze. A private outdoor space like this is a true luxury.",
+7:"The infinity pool seems to merge with the horizon, creating a resort feeling at home. Sun loungers and shaded corners invite slow afternoons by the water. Residents can swim, relax and unwind without leaving the building. Wellness and leisure are part of daily life here.",
+8:"A fully equipped fitness gym keeps health goals within easy reach. Modern machines, free weights and open training space suit every routine. Large windows bring in daylight while you work out. No commute, no excuses, just a stronger everyday lifestyle.",
+9:"The landscaped garden offers green lawns, shaded paths and quiet seating corners. Children can play safely while adults relax in the fresh air. Trees and planting soften the city around you. It is a peaceful escape, only steps from your door.",
+10:"The rooftop terrace crowns the building with open sky and panoramic city views. A fire pit, lounge seating and olive trees create a warm evening setting. Sunset here is a daily celebration above the skyline. This is where residents gather, relax and breathe.",
+11:"A private lounge gives the penthouse its own exclusive living space. Plush seating, elegant lighting and skyline windows set a refined mood. It is made for quiet evenings, reading and hosting close guests. Privacy and luxury meet in one beautiful room.",
+12:"The kids bedroom is bright, playful and designed to grow with your child. A comfortable bed, study corner and smart storage keep the room tidy and fun. Soft colours and natural light make it a happy place to sleep and learn. Every young resident gets a room of their own.",
+13:"The luxury bathroom feels like a private spa, with marble finishes and a deep soaking tub. A rainfall shower and elegant vanity complete the premium experience. Soft lighting turns daily routines into moments of calm. Start and end your day in pure comfort.",
+14:"High above the city, the rooftop infinity pool floats against the skyline. The waterline melts into the horizon for a breathtaking swim. Loungers along the edge invite you to stay a little longer. This is resort living, right at the top of your home.",
+15:"The sky lounge is an open-air living room beneath a pergola and olive trees. Cream sofas and soft dusk light create an effortless, elegant mood. Friends and family can gather here as the city lights come on. Evenings at this height feel truly special.",
+16:"Train with the skyline in front of you in the glass-walled rooftop gym. Treadmills, weights and open floor space support every fitness goal. Natural light and city views make each workout inspiring. Health and luxury rise together here.",
+17:"As the sun sets, the terrace glows in warm orange and gold. The fire pit crackles while the skyline slowly lights up below. It is the most beautiful hour of the day, framed from your own rooftop. Moments like these are why residents love living here.",
+18:"At night, string lights and the sparkling skyline turn the rooftop into a dream. The lounge seating invites long conversations under the stars. The city below never sleeps, yet up here everything feels calm. This is the view you come home to."};
+const BALC_DESC={
+ low:"From this lower floor, the balcony looks over the green podium, pool deck and gardens below. The view feels close to nature, with trees and landscaped spaces right beneath you. It is a calm, private spot for morning coffee and evening breeze. Lower-floor living keeps you connected to the amenities.",
+ city:"From this height, the balcony opens to a sweeping city view in every direction. Buildings, roads and lights stretch out below, full of life and energy. Morning sun and evening breeze make this a favourite corner of the home. It is your private front-row seat to the city.",
+ sky:"High above the streets, this balcony commands a breathtaking skyline view. The horizon stretches far, with the city glittering below from sunrise to night. Fresh air and total privacy make it a true escape in the sky. Views like this are the reward of high-floor living.",
+ pent:"The private terrace wraps the penthouse in open sky and panoramic skyline views. Lounge seating and greenery create an outdoor living room above the city. Sunset and night lights turn every evening into a private celebration. This is penthouse living at its finest."};
+const STYLE_LINE={
+ 'Cream Residence':"Warm cream and gold tones give this residence a soft, timeless elegance.",
+ 'Azure Residence':"Cool blue-grey tones give this residence a fresh, modern calm.",
+ 'Charcoal Residence':"Deep charcoal tones give this residence a bold, contemporary character.",
+ 'Emerald Penthouse':"Rich emerald tones give this penthouse a rare, jewel-like luxury."};
+let currentStyleName='';
+const descEl=document.getElementById('desc');
+function descFor(r){
+ if(r===6)return BALC_DESC[floorNum>=19?'pent':floorNum>=13?'sky':floorNum>=7?'city':'low'];
+ const base=DESC[r]||'';
+ if([3,4,5,12,13].includes(r)&&STYLE_LINE[currentStyleName])
+  /* style line + first three sentences = four in total */
+  return STYLE_LINE[currentStyleName]+' '+base.split('. ').slice(0,3).join('. ')+'.';
+ return base}
+descEl.textContent=BUILDING_DESC;
+
 let playlist=SEQ_RESIDENTIAL;
 /* Real floors counted from the photo's balcony slabs (image fractions).
    Floor 1 is the lowest residential floor, just above the lobby podium;
@@ -158,7 +209,8 @@ function markFloor(clientY,clientX){
 function showRoom(i){pos=Math.max(0,Math.min(playlist.length-1,i));room=playlist[pos];
  roomEls.forEach((el,j)=>el.classList.toggle('show',open&&j===room));
  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===pos));
- labelRoom.textContent=room===6?currentBalconyLabel:room===2?currentLiftLabel:ROOMS[room][0]}
+ labelRoom.textContent=room===6?currentBalconyLabel:room===2?currentLiftLabel:ROOMS[room][0];
+ descEl.textContent=descFor(room)}
 function enter(clientY,clientX){
  const r=coverRect(),imgY=(clientY-r.y)/r.h,f=floorAt(imgY);
  if(clientX!==undefined){const ix=(clientX-r.x)/r.w;
@@ -179,11 +231,11 @@ function enter(clientY,clientX){
   roomEls[6].style.backgroundPosition='center';
   currentBalconyLabel=set.balconyLabel;
   currentLiftLabel=f.num>=19?'Private Lift Lobby':'Floor Lift Lobby';
-  f.styleName=set.name;
+  f.styleName=set.name;currentStyleName=set.name;
  }else{
   roomEls[2].style.backgroundImage=`url(${IMG.LIFT})`;
   currentLiftLabel='Lift Lobby';
-  f.styleName=f.num===0?'Amenities':'Sky Terrace';
+  f.styleName=f.num===0?'Amenities':'Sky Terrace';currentStyleName='';
  }
  const topPct=((r.y+f.top*r.h)/innerHeight*100).toFixed(2)+'%';
  const botPct=((r.y+f.bot*r.h)/innerHeight*100).toFixed(2)+'%';
@@ -196,6 +248,8 @@ function enter(clientY,clientX){
  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('open');showRoom(0)}));
 }
 function exit(){open=false;document.body.classList.remove('open');
+ labelFloor.textContent='Sample Residence';labelRoom.textContent='Tap a Floor to Step Inside';
+ descEl.textContent=BUILDING_DESC;
  hint.classList.remove('gone');hint.style.display='';hint.style.opacity='';
  showRoom(pos);
  roomEls.forEach(el=>el.classList.remove('show'))}
