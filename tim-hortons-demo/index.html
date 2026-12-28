@@ -50,7 +50,8 @@ const S=[{"img": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwM
 const photo=document.getElementById('photo'),chips=document.getElementById('chips'),dots=document.getElementById('dots');
 
 const board=document.getElementById('boardLogo');
-function placeBoard(){if(i!==0){board.style.display='none';return}board.style.display='block';let W=photo.offsetWidth,H=innerHeight,scale=Math.max(W/1150,H/1441),rw=1150*scale,rh=1441*scale,left=(innerWidth-W)/2+pan+(W-rw)/2,top=(H-rh)/2;board.style.left=(left+rw*0.29739)+'px';board.style.top=(top+rh*0.29910)+'px';board.style.width=(rw*0.22261)+'px';board.style.height=(rh*0.05413)+'px'}
+function zoomFactor(){return i===0&&innerWidth<800?1.5:1}
+function placeBoard(){if(i!==0){board.style.display='none';return}board.style.display='block';let W=photo.offsetWidth,H=innerHeight,scale=Math.max(W/1150,H/1441),rw=1150*scale,rh=1441*scale,left=(innerWidth-W)/2+pan+(W-rw)/2,top=(H-rh)/2;let bx=left+rw*0.29739,by=top+rh*0.29910,bw=rw*0.22261,bh=rh*0.05413,z=zoomFactor(),ox=(innerWidth-W)/2+pan+W*0.41,oy=H*0.256;board.style.left=(ox+(bx-ox)*z)+'px';board.style.top=(oy+(by-oy)*z)+'px';board.style.width=(bw*z)+'px';board.style.height=(bh*z)+'px'}
 
 let actx=null,pendingSound=false,soundPlayed=false;
 function ensureAudio(){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume().catch(()=>{})}catch(e){}return actx}
@@ -76,7 +77,7 @@ stage.addEventListener('pointerup',()=>drag=false);stage.addEventListener('point
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
 function tick(now){let dt=Math.min(50,now-last);last=now;let m=maxPan();
 if(!drag){target+=vel;vel*=0.94;if(Math.abs(vel)<0.05){target+=dir*dt*0.012;if(target>m){target=m;dir=-1}if(target<-m){target=-m;dir=1}}target=Math.max(-m,Math.min(m,target))}
-pan+=(target-pan)*0.08;photo.style.transform='translateX(calc(-50% + '+pan+'px))';placeBoard();requestAnimationFrame(tick)}
+pan+=(target-pan)*0.08;photo.style.transformOrigin=i===0?'41% 25.6%':'50% 50%';photo.style.transform='translateX(calc(-50% + '+pan+'px)) scale('+zoomFactor()+')';placeBoard();requestAnimationFrame(tick)}
 document.getElementById('soundBtn').addEventListener('click',e=>{e.stopPropagation();ensureAudio();if(i!==0)go(0);else setTimeout(playLogo,60)});
 addEventListener('pointerdown',()=>{ensureAudio();if(pendingSound&&!soundPlayed&&i===0)setTimeout(()=>{if(actx&&actx.state==='running')playLogo()},80)},{passive:true});
 go(0);requestAnimationFrame(tick);
