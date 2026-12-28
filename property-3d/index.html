@@ -7,32 +7,21 @@
 html,body{height:100%;overflow:hidden;background:#101418}
 body{font-family:Georgia,'Times New Roman',serif;color:#fff}
 #stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;touch-action:none}
-/* interior behind */
-.room{position:absolute;inset:-9%;background-size:cover;background-position:center;opacity:0;transform:scale(1.14);
- transition:opacity 1.2s ease;will-change:opacity,transform,translate}
-.room.show{opacity:1;animation:walkA 19s ease-in-out infinite alternate}
-/* Walkthrough motion: slow continuous pan + push-in, like walking through
-   the room and looking around - every part shown in turn, no static 2D hold.
-   Direction varies per room (walkA/B/C). */
-@keyframes walkA{
- 0%{transform:scale(1.13) translate(4.64%,1.89%) rotateY(-1.12deg)}
- 30%{transform:scale(1.21) translate(0.87%,-0.81%) rotateY(-0.21deg)}
- 58%{transform:scale(1.17) translate(-4.06%,1.49%) rotateY(0.98deg)}
- 82%{transform:scale(1.26) translate(-1.74%,-2.16%) rotateY(0.42deg)}
- 100%{transform:scale(1.20) translate(3.48%,-1.08%) rotateY(-0.84deg)}}
-@keyframes walkB{
- 0%{transform:scale(1.20) translate(-4.35%,-1.35%) rotateY(1.05deg)}
- 32%{transform:scale(1.14) translate(-0.58%,2.03%) rotateY(0.14deg)}
- 60%{transform:scale(1.24) translate(3.77%,0.54%) rotateY(-0.91deg)}
- 84%{transform:scale(1.16) translate(1.45%,-2.29%) rotateY(-0.35deg)}
- 100%{transform:scale(1.27) translate(-3.19%,1.35%) rotateY(0.77deg)}}
-@keyframes walkC{
- 0%{transform:scale(1.16) translate(0,2.4%)}
- 30%{transform:scale(1.25) translate(4.06%,0.27%) rotateY(-0.98deg)}
- 55%{transform:scale(1.15) translate(-0.87%,-2.70%) rotateY(0.21deg)}
- 80%{transform:scale(1.22) translate(-4.35%,-0.54%) rotateY(1.05deg)}
- 100%{transform:scale(1.18) translate(1.16%,2.43%) rotateY(-0.28deg)}}
-@media (prefers-reduced-motion:reduce){.room.show{animation:none;transform:scale(1.05)}}
+/* interior: 360 look-around panorama. Room photo tiled mirrored (ABAB)
+   on a wide track in a perspective stage; drag turns you, track wraps
+   every two tiles so there is never an edge. Auto-turn when idle. */
+#rooms{position:absolute;inset:0;perspective:900px;overflow:hidden}
+.room{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;
+ --tile:min(165vw,1150px);--bgx:50%}
+.room.show{opacity:1}
+.panoTrack{position:absolute;top:-9%;left:0;height:118%;width:calc(var(--tile)*4);
+ display:flex;will-change:transform;transform-origin:50% 50%}
+.panoTile{flex:0 0 var(--tile);height:100%;background-size:cover;
+ background-position:var(--bgx) center;background-repeat:no-repeat}
+.panoTile:nth-child(even){transform:scaleX(-1)}
+.room::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to right,rgba(0,0,0,.34),transparent 18%,transparent 82%,rgba(0,0,0,.34))}
+@media (prefers-reduced-motion:reduce){.room{transition:none}}
 body.night .room{filter:brightness(.72) saturate(1.05) sepia(.18)}
 /* building photo, three photographic pieces */
 .piece{position:absolute;inset:0;will-change:transform,opacity,filter;
@@ -121,23 +110,22 @@ body.showLayout #layoutCard{transform:translate(-50%,0) scaleY(1) scale(1)}
 .hotspot:active{background:#ffd21f;color:#1a1400}
 body.showLayout #dots{opacity:0}
 body.showLayout #back{opacity:.92;pointer-events:auto}
-/* sunlight time slider */
-#sunBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 168px);
- z-index:45;width:min(88vw,430px);background:rgba(10,14,20,.82);border-radius:22px;
- padding:10px 18px 12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s ease;
- box-shadow:0 8px 26px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
-body.inRoom #sunBar{opacity:1;pointer-events:auto}
-#sunTime{font-family:Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:.06em;color:#ffb02e}
-#sunNote{font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,.85);margin-top:1px}
-#sunRange{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:6px;margin-top:9px;outline:none;
- background:linear-gradient(to right,#bfe3ff,#ffe9a8 35%,#ffb02e 75%,#ff7a1a)}
-#sunRange::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;
- background:radial-gradient(circle,#fff6c9 0 32%,#ffd21f 55%,#ff9d00 100%);border:2px solid #fff3b0;
- box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
-#sunRange::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#ffd21f;border:2px solid #fff3b0;
- box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer}
-#sunGlow{display:none!important} /* sunlight rays/glow removed - slider changes light colour only */
-@media (max-width:480px){#sunBar{bottom:calc(env(safe-area-inset-bottom) + 196px)}
+/* 360 hint + room arrows (sunlight timeline removed) */
+#panoHint{position:absolute;left:50%;transform:translateX(-50%);
+ bottom:calc(env(safe-area-inset-bottom) + 178px);z-index:45;
+ background:rgba(10,14,20,.72);color:#fff;font-family:Arial,sans-serif;
+ font-size:12px;font-weight:600;letter-spacing:.08em;padding:8px 16px;border-radius:20px;
+ opacity:0;pointer-events:none;transition:opacity .8s ease;white-space:nowrap;
+ box-shadow:0 8px 26px rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+body.inRoom #panoHint{opacity:.92}
+body.inRoom #panoHint.faded{opacity:0}
+.navBtn{position:absolute;top:50%;transform:translateY(-50%);z-index:45;width:42px;height:42px;
+ border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,14,20,.45);
+ color:#fff;font-size:22px;line-height:1;cursor:pointer;opacity:0;pointer-events:none;
+ transition:opacity .8s ease;backdrop-filter:blur(4px)}
+body.inRoom .navBtn{opacity:.9;pointer-events:auto}
+#prevRoom{left:12px}#nextRoom{right:12px}
+@media (max-width:480px){#panoHint{bottom:calc(env(safe-area-inset-bottom) + 204px)}
  .hotspot{font-size:10px;padding:4px 7px}#layoutCard{top:19%}}
 </style></head><body>
 <div id="stage">
@@ -145,7 +133,7 @@ body.inRoom #sunBar{opacity:1;pointer-events:auto}
   <div class="piece" id="below"><img class="day"><img class="night"></div>
   <div class="piece" id="above"><img class="day"><img class="night"></div>
   <div class="piece" id="band"><img class="day"><img class="night"></div>
-  <div id="sunGlow"></div><div id="layoutView"><div id="layoutCard"><img id="layoutImg" alt="Flat layout"></div></div>
+  <div id="layoutView"><div id="layoutCard"><img id="layoutImg" alt="Flat layout"></div></div>
   <div id="floorMark"><span></span></div><div id="vig"></div><div id="grain"></div><div id="scrim"></div>
   <div id="hint">Tap a floor to step inside</div>
   <div id="label"><div class="floor">Sample Residence</div><div class="roomName">Tap a Floor to Step Inside</div><p class="desc" id="desc"></p></div>
@@ -153,7 +141,9 @@ body.inRoom #sunBar{opacity:1;pointer-events:auto}
   <div id="sample">Sample</div>
   <a id="cta" href="https://wa.me/971543102574" target="_blank" rel="noopener">Trial AED 150 &middot; WhatsApp</a>
 </div>
-<div id="sunBar"><div id="sunTime">7:00 AM</div><div id="sunNote">Morning sunlight</div><input id="sunRange" type="range" min="420" max="1075" value="420" step="5" aria-label="Sunlight time"></div>
+<div id="panoHint">&#10227; Drag to look around &middot; 360&deg;</div>
+<button class="navBtn" id="prevRoom" aria-label="Previous room">&#8249;</button>
+<button class="navBtn" id="nextRoom" aria-label="Next room">&#8250;</button>
 <button id="back">&larr; Building</button>
 <button id="mode" aria-label="Day / night"></button>
 <script>
@@ -165,8 +155,13 @@ const stage=document.getElementById('stage'),roomsEl=document.getElementById('ro
 document.querySelectorAll('.piece .day').forEach(i=>i.src=IMG.DAY);
 document.querySelectorAll('.piece .night').forEach(i=>i.src=IMG.NIGHT);
 const roomEls=ROOMS.map(([name,key])=>{const d=document.createElement('div');d.className='room';
- d.style.backgroundImage=`url(${IMG[key]})`;roomsEl.appendChild(d);
+ const track=document.createElement('div');track.className='panoTrack';
+ for(let t=0;t<4;t++){const tile=document.createElement('div');tile.className='panoTile';
+  tile.style.backgroundImage=`url(${IMG[key]})`;track.appendChild(tile)}
+ d.appendChild(track);d._track=track;roomsEl.appendChild(d);
  const dot=document.createElement('i');dotsEl.appendChild(dot);return d});
+function setRoomImage(el,key){el.querySelectorAll('.panoTile').forEach(
+ tile=>tile.style.backgroundImage=`url(${IMG[key]})`)}
 const dots=[...dotsEl.children];
 let open=false,room=0,pos=0,floorName='',floorNum=1,phase='building',hasLayout=false;
 /* Sequence per floor type. Amenities (Pool/Gym/Garden) belong to the
@@ -272,9 +267,8 @@ function markFloor(clientY,clientX){
  floorMark.classList.add('on');
 }
 function showRoom(i){pos=Math.max(0,Math.min(playlist.length-1,i));room=playlist[pos];
- roomEls.forEach((el,j)=>{const on=open&&j===room;el.classList.toggle('show',on);
-  if(on){el.style.animationName=['walkA','walkB','walkC'][room%3];
-   el.style.animationDuration=(17+(room%3)*3)+'s'}});
+ roomEls.forEach((el,j)=>el.classList.toggle('show',open&&j===room));
+ yaw=(room*47)%360;pitch=0;yawVel=0;renderPano();
  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===pos));
  labelRoom.textContent=room===6?currentBalconyLabel:room===2?currentLiftLabel:ROOMS[room][0];
  descEl.textContent=descFor(room)}
@@ -286,21 +280,21 @@ function enter(clientY,clientX){
  floorNum=f.num;
  if(f.num>=1&&f.num<=19){
   const set=STYLE_SETS.find(x=>f.num<=x.max);
-  roomEls[2].style.backgroundImage=`url(${IMG[set.lift]})`;
-  roomEls[3].style.backgroundImage=`url(${IMG[set.hall]})`;
-  roomEls[4].style.backgroundImage=`url(${IMG[set.kitchen]})`;
-  roomEls[5].style.backgroundImage=`url(${IMG[set.bedroom]})`;
-  roomEls[6].style.backgroundImage=`url(${IMG[set.balcony]})`;
-  roomEls[12].style.backgroundImage=`url(${IMG[set.kids]})`;
-  roomEls[13].style.backgroundImage=`url(${IMG[set.bath]})`;
+  setRoomImage(roomEls[2],set.lift);
+  setRoomImage(roomEls[3],set.hall);
+  setRoomImage(roomEls[4],set.kitchen);
+  setRoomImage(roomEls[5],set.bedroom);
+  setRoomImage(roomEls[6],set.balcony);
+  setRoomImage(roomEls[12],set.kids);
+  setRoomImage(roomEls[13],set.bath);
   const v=(f.num-1)%6; /* each floor in a band gets its own crop/framing */
-  [3,4,5,12,13,6].forEach((ri,i)=>{roomEls[ri].style.backgroundPosition=(38+((v+i)%6)*5)+'% center'});
-  roomEls[6].style.backgroundPosition='center';
+  [3,4,5,12,13,6].forEach((ri,i)=>roomEls[ri].style.setProperty('--bgx',(38+((v+i)%6)*5)+'%'));
+  roomEls[6].style.setProperty('--bgx','50%');
   currentBalconyLabel=set.balconyLabel;
   currentLiftLabel=f.num>=19?'Private Lift Lobby':'Floor Lift Lobby';
   f.styleName=set.name;currentStyleName=set.name;
  }else{
-  roomEls[2].style.backgroundImage=`url(${IMG.LIFT})`;
+  setRoomImage(roomEls[2],'LIFT');
   currentLiftLabel='Lift Lobby';
   f.styleName=f.num===0?'Amenities':'Sky Terrace';currentStyleName='';
  }
@@ -313,11 +307,13 @@ function enter(clientY,clientX){
   document.getElementById('layoutImg').src=IMG[set.layout];buildHotspots(f.num>=19)}
  playlist=f.num===0?SEQ_GROUND:f.num>=20?SEQ_ROOFTOP:f.num>=19?SEQ_PENTHOUSE:SEQ_RESIDENTIAL;
  dotsEl.innerHTML=playlist.map(()=>'<i></i>').join('');
+ [...dotsEl.children].forEach((d,i)=>{d.style.pointerEvents='auto';d.style.cursor='pointer';
+  d.addEventListener('click',e=>{e.stopPropagation();lastNavAt=0;showRoom(i)})});
  open=true;lastNavAt=0;hint.classList.add('gone');hint.style.display='none';hint.style.opacity='0';
  floorMark.classList.remove('on');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.body.classList.add('open');
   if(hasLayout){phase='layout';showLayout()}
-  else{phase='room';document.body.classList.add('inRoom');showRoom(0);applySun()}}));
+  else{phase='room';document.body.classList.add('inRoom');showRoom(0)}}));
 }
 function showLayout(){phase='layout';document.body.classList.add('showLayout');
  document.body.classList.remove('inRoom');
@@ -325,7 +321,7 @@ function showLayout(){phase='layout';document.body.classList.add('showLayout');
  labelRoom.textContent='Flat Layout \u2014 Tap a Room';descEl.textContent=LAYOUT_DESC}
 function openRoomFromLayout(roomIdx){const i=playlist.indexOf(roomIdx);if(i<0)return;
  phase='room';document.body.classList.remove('showLayout');document.body.classList.add('inRoom');
- lastNavAt=0;showRoom(i);applySun()}
+ lastNavAt=0;showRoom(i)}
 function buildHotspots(pent){
  const card=document.getElementById('layoutCard');
  card.querySelectorAll('.hotspot').forEach(h=>h.remove());
@@ -352,29 +348,36 @@ const SUN='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#
 const MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>';
 modeBtn.innerHTML=MOON;
 modeBtn.addEventListener('click',e=>{e.stopPropagation();
- const night=document.body.classList.toggle('night');modeBtn.innerHTML=night?SUN:MOON;if(phase==='room')applySun()});
-/* Sunlight time slider: 7:00 AM morning sun to 5:55 PM sunset.
-   Light colour, brightness and glow position follow the time on
-   every floor, so buyers see where the sun falls in the room. */
-const sunRange=document.getElementById('sunRange'),sunTime=document.getElementById('sunTime'),
- sunNote=document.getElementById('sunNote'),sunGlow=document.getElementById('sunGlow');
-function fmtTime(m){let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'PM':'AM';
- h=h%12;if(h===0)h=12;return h+':'+String(mm).padStart(2,'0')+' '+ap}
-function applySun(){const m=+sunRange.value,t=(m-420)/(1075-420);
- sunTime.textContent=fmtTime(m);
- sunNote.textContent=t<.25?'Soft morning light in the room':
-  t<.55?'Bright midday light fills the room':
-  t<.82?'Warm afternoon light in the room':'Golden evening light in the room';
- const bright=(1.06-.12*t).toFixed(3),sep=(.05+.26*t*t).toFixed(3),
-  sat=(1.06+.22*t).toFixed(3);
- roomEls.forEach(el=>el.style.filter=
-  `brightness(${bright}) sepia(${sep}) saturate(${sat}) contrast(1.03)`);
- sunGlow.style.background='none'} /* no rays, no glow patch - colour only */
-sunRange.addEventListener('input',applySun);
-['pointerdown','pointermove','pointerup','click'].forEach(ev=>
- document.getElementById('sunBar').addEventListener(ev,e=>e.stopPropagation()));
+ const night=document.body.classList.toggle('night');modeBtn.innerHTML=night?SUN:MOON});
+/* 360 look-around engine (sunlight timeline removed).
+   yaw = facing direction, pitch = up/down tilt. Drag turns you;
+   on release inertia carries the turn, then a gentle auto-rotation
+   keeps it moving like slowly turning on the spot. Mirrored tile
+   track wraps every two tiles: endless turn, no edge. */
+let yaw=0,pitch=0,yawVel=0,lastPanoT=performance.now();
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tileW(){return Math.min(innerWidth*1.65,1150)}
+function renderPano(){
+ const el=roomEls[room];if(!el||!el._track)return;
+ const tw=tileW(),period=tw*2;
+ let off=-((yaw/180)*tw)%period; /* 360deg = 2 tiles = full mirrored period */if(off>0)off-=period;
+ const tilt=Math.max(-7,Math.min(7,yawVel*1.4));
+ el._track.style.transform=
+  `translate3d(${off.toFixed(1)}px,${pitch.toFixed(1)}px,0) rotateY(${tilt.toFixed(2)}deg) scale(1.07)`}
+function panoLoop(now){
+ const dt=Math.min(50,now-lastPanoT)/1000;lastPanoT=now;
+ if(open&&phase==='room'&&!dragging){
+  if(Math.abs(yawVel)>.02){yaw+=yawVel*dt*60;yawVel*=.94}
+  else if(!reduceMotion)yaw+=dt*3.2; /* full circle ~112s */
+  yaw=((yaw%360)+360)%360;renderPano()}
+ requestAnimationFrame(panoLoop)}
+requestAnimationFrame(panoLoop);
+document.getElementById('prevRoom').addEventListener('click',e=>{e.stopPropagation();navigate(-1)});
+document.getElementById('nextRoom').addEventListener('click',e=>{e.stopPropagation();navigate(1)});
+['prevRoom','nextRoom'].forEach(id=>document.getElementById(id)
+ .addEventListener('pointerdown',e=>e.stopPropagation()));
 /* tap a floor / swipe rooms, with a gentle camera pan while dragging */
-let sx=0,sy=0,dragging=false,moved=0,activePointer=null,lastNavAt=0;
+let sx=0,sy=0,lx=0,ly=0,dragging=false,moved=0,activePointer=null,lastNavAt=0;
 /* One swipe = exactly one scene. A short lock after each step stops a
    duplicate pointerup / double-fired gesture from skipping a scene
    (the Kitchen -> Balcony jump that skipped Master Bedroom). */
@@ -385,23 +388,28 @@ function navigate(dir){
  if(next<0||next>playlist.length-1)return;
  lastNavAt=now;showRoom(next)}
 stage.addEventListener('pointerdown',e=>{if(dragging)return;
- activePointer=e.pointerId;sx=e.clientX;sy=e.clientY;dragging=true;moved=0;
+ activePointer=e.pointerId;sx=lx=e.clientX;sy=ly=e.clientY;dragging=true;moved=0;yawVel=0;
  if(!open)markFloor(e.clientY,e.clientX)});
 stage.addEventListener('pointermove',e=>{if(!open&&e.pointerType==='mouse')markFloor(e.clientY,e.clientX)});
 stage.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==activePointer)return;
- const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx),Math.abs(e.clientY-sy));
- if(open&&roomEls[room])roomEls[room].style.translate=(dx*.12)+'px 0'});
+ moved=Math.max(moved,Math.abs(e.clientX-sx),Math.abs(e.clientY-sy));
+ if(open&&phase==='room'){
+  const dx=e.clientX-lx,dy=e.clientY-ly;
+  yawVel=-dx*.28;yaw+=yawVel; /* drag left = turn right, grabbing the room */
+  pitch=Math.max(-46,Math.min(46,pitch+dy*.35));
+  yaw=((yaw%360)+360)%360;renderPano();
+  if(moved>24)document.getElementById('panoHint').classList.add('faded')}
+ lx=e.clientX;ly=e.clientY});
 stage.addEventListener('pointerup',e=>{if(!dragging||e.pointerId!==activePointer)return;
  dragging=false;activePointer=null;
- if(roomEls[room])roomEls[room].style.translate='';
  const dx=e.clientX-sx,dy=e.clientY-sy;
  if(!open){if(moved<14)enter(e.clientY,e.clientX);return}
  if(phase==='layout')return;
- if(Math.abs(dx)>46&&Math.abs(dx)>Math.abs(dy))navigate(dx<0?1:-1);
- else if(dy>90){if(hasLayout)showLayout();else exit()}});
+ /* horizontal drag turns the 360 view now; rooms change via side
+    arrows/dots. Clear downward swipe still steps back to layout. */
+ if(dy>130&&Math.abs(dx)<60){yawVel=0;if(hasLayout)showLayout();else exit()}});
 stage.addEventListener('pointercancel',e=>{if(e.pointerId!==activePointer)return;
- dragging=false;activePointer=null;
- if(roomEls[room])roomEls[room].style.translate=''});
+ dragging=false;activePointer=null;yawVel=0});
 addEventListener('keydown',e=>{if(e.repeat)return;
  if(e.key==='Escape'&&open)exit();
  if(open&&e.key==='ArrowRight')navigate(1);
