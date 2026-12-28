@@ -7,18 +7,20 @@
 html,body{height:100%;overflow:hidden;background:#101418}
 body{font-family:Georgia,'Times New Roman',serif;color:#fff}
 #stage{position:fixed;inset:0;overflow:hidden;cursor:pointer;touch-action:none}
-/* interior: 360 look-around panorama. Room photo tiled mirrored (ABAB)
-   on a wide track in a perspective stage; drag turns you, track wraps
-   every two tiles so there is never an edge. Auto-turn when idle. */
-#rooms{position:absolute;inset:0;perspective:900px;overflow:hidden}
+/* interior: ONE wide photo per room, drag to pan across it.
+   No tiles, no mirroring, no join — a single image wider than the
+   screen, panning clamped to its own edges so nothing repeats:
+   one bed, one lamp, exactly as photographed. Slow auto-pan
+   (there and back) when idle. */
+#rooms{position:absolute;inset:0;overflow:hidden}
 .room{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.2s ease;
- --tile:min(165vw,1150px);--bgx:50%}
+ --panoW:172vw;--bgx:50%}
+@media (min-aspect-ratio:1/1){.room{--panoW:136vw}}
 .room.show{opacity:1}
-.panoTrack{position:absolute;top:-9%;left:0;height:118%;width:calc(var(--tile)*4);
- display:flex;will-change:transform;transform-origin:50% 50%}
-.panoTile{flex:0 0 var(--tile);height:100%;background-size:cover;
+.panoTrack{position:absolute;top:-7%;left:50%;height:114%;width:var(--panoW);
+ margin-left:calc(var(--panoW) / -2);will-change:transform}
+.panoImg{width:100%;height:100%;background-size:cover;
  background-position:var(--bgx) center;background-repeat:no-repeat}
-.panoTile:nth-child(even){transform:scaleX(-1)}
 .room::after{content:"";position:absolute;inset:0;pointer-events:none;
  background:linear-gradient(to right,rgba(0,0,0,.34),transparent 18%,transparent 82%,rgba(0,0,0,.34))}
 @media (prefers-reduced-motion:reduce){.room{transition:none}}
@@ -95,10 +97,10 @@ body.open #cta{opacity:1}
 #floorMark span{background:#ffd21f!important;color:#1a1400!important}
 /* flat layout reveal: layout slides out where the floor was */
 #layoutView{position:absolute;inset:0;z-index:24;opacity:0;pointer-events:none;
- background:linear-gradient(to bottom,rgba(70,130,190,.18),rgba(10,16,24,.42) 78%);
+ background:linear-gradient(to bottom,#7fb0de 0%,#6ea3d4 46%,rgba(16,22,30,.92) 82%);
  transition:opacity .9s ease}
 body.showLayout #layoutView{opacity:1;pointer-events:auto}
-#layoutCard{position:absolute;left:50%;top:17%;width:min(100vw,900px);aspect-ratio:3/2;
+#layoutCard{position:absolute;left:50%;top:6%;width:min(128vw,1150px);aspect-ratio:3/2;
  transform:translate(-50%,38%) scaleY(.16) scale(.82);transform-origin:50% 50%;
  transition:transform 1.5s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 24px 34px rgba(0,0,0,.45))}
 body.showLayout #layoutCard{transform:translate(-50%,0) scaleY(1) scale(1)}
@@ -126,7 +128,8 @@ body.inRoom #panoHint.faded{opacity:0}
 body.inRoom .navBtn{opacity:.9;pointer-events:auto}
 #prevRoom{left:12px}#nextRoom{right:12px}
 @media (max-width:480px){#panoHint{bottom:calc(env(safe-area-inset-bottom) + 204px)}
- .hotspot{font-size:10px;padding:4px 7px}#layoutCard{top:19%}}
+ .hotspot{font-size:10px;padding:4px 7px}#layoutCard{top:7%}}
+@media (min-aspect-ratio:1/1){#layoutCard{top:3%;width:min(97vw,calc(80vh * 1.5))}}
 </style></head><body>
 <div id="stage">
   <div id="rooms"></div>
@@ -141,7 +144,7 @@ body.inRoom .navBtn{opacity:.9;pointer-events:auto}
   <div id="sample">Sample</div>
   <a id="cta" href="https://wa.me/971543102574" target="_blank" rel="noopener">Trial AED 150 &middot; WhatsApp</a>
 </div>
-<div id="panoHint">&#10227; Drag to look around &middot; 360&deg;</div>
+<div id="panoHint">Drag to look around the room</div>
 <button class="navBtn" id="prevRoom" aria-label="Previous room">&#8249;</button>
 <button class="navBtn" id="nextRoom" aria-label="Next room">&#8250;</button>
 <button id="back">&larr; Building</button>
@@ -156,12 +159,11 @@ document.querySelectorAll('.piece .day').forEach(i=>i.src=IMG.DAY);
 document.querySelectorAll('.piece .night').forEach(i=>i.src=IMG.NIGHT);
 const roomEls=ROOMS.map(([name,key])=>{const d=document.createElement('div');d.className='room';
  const track=document.createElement('div');track.className='panoTrack';
- for(let t=0;t<4;t++){const tile=document.createElement('div');tile.className='panoTile';
-  tile.style.backgroundImage=`url(${IMG[key]})`;track.appendChild(tile)}
+ const img=document.createElement('div');img.className='panoImg';
+ img.style.backgroundImage=`url(${IMG[key]})`;track.appendChild(img)
  d.appendChild(track);d._track=track;roomsEl.appendChild(d);
  const dot=document.createElement('i');dotsEl.appendChild(dot);return d});
-function setRoomImage(el,key){el.querySelectorAll('.panoTile').forEach(
- tile=>tile.style.backgroundImage=`url(${IMG[key]})`)}
+function setRoomImage(el,key){el.querySelector('.panoImg').style.backgroundImage=`url(${IMG[key]})`}
 const dots=[...dotsEl.children];
 let open=false,room=0,pos=0,floorName='',floorNum=1,phase='building',hasLayout=false;
 /* Sequence per floor type. Amenities (Pool/Gym/Garden) belong to the
@@ -268,7 +270,7 @@ function markFloor(clientY,clientX){
 }
 function showRoom(i){pos=Math.max(0,Math.min(playlist.length-1,i));room=playlist[pos];
  roomEls.forEach((el,j)=>el.classList.toggle('show',open&&j===room));
- yaw=(room*47)%360;pitch=0;yawVel=0;renderPano();
+ panX=((room%3)-1)*maxPan()*.38;pitch=0;panVel=0;autoDir=panX>0?-1:1;idleAt=0;renderPano();
  [...dotsEl.children].forEach((d,j)=>d.classList.toggle('on',j===pos));
  labelRoom.textContent=room===6?currentBalconyLabel:room===2?currentLiftLabel:ROOMS[room][0];
  descEl.textContent=descFor(room)}
@@ -349,27 +351,29 @@ const MOON='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="
 modeBtn.innerHTML=MOON;
 modeBtn.addEventListener('click',e=>{e.stopPropagation();
  const night=document.body.classList.toggle('night');modeBtn.innerHTML=night?SUN:MOON});
-/* 360 look-around engine (sunlight timeline removed).
-   yaw = facing direction, pitch = up/down tilt. Drag turns you;
-   on release inertia carries the turn, then a gentle auto-rotation
-   keeps it moving like slowly turning on the spot. Mirrored tile
-   track wraps every two tiles: endless turn, no edge. */
-let yaw=0,pitch=0,yawVel=0,lastPanoT=performance.now();
+/* Single-image pan engine (sunlight timeline removed).
+   panX is clamped to the photo's own edges: drag follows the finger,
+   release carries a little inertia, then a slow auto-pan drifts
+   there and back. The image never wraps, mirrors or repeats. */
+let panX=0,pitch=0,panVel=0,autoDir=1,idleAt=0,lastPanoT=performance.now();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function tileW(){return Math.min(innerWidth*1.65,1150)}
+function panoW(){return innerWidth*(innerWidth>=innerHeight?1.36:1.72)}
+function maxPan(){return Math.max(0,(panoW()-innerWidth)/2)}
 function renderPano(){
  const el=roomEls[room];if(!el||!el._track)return;
- const tw=tileW(),period=tw*2;
- let off=-((yaw/180)*tw)%period; /* 360deg = 2 tiles = full mirrored period */if(off>0)off-=period;
- const tilt=Math.max(-7,Math.min(7,yawVel*1.4));
+ panX=Math.max(-maxPan(),Math.min(maxPan(),panX));
  el._track.style.transform=
-  `translate3d(${off.toFixed(1)}px,${pitch.toFixed(1)}px,0) rotateY(${tilt.toFixed(2)}deg) scale(1.07)`}
+  `translate3d(${panX.toFixed(1)}px,${pitch.toFixed(1)}px,0) scale(1.03)`}
 function panoLoop(now){
  const dt=Math.min(50,now-lastPanoT)/1000;lastPanoT=now;
  if(open&&phase==='room'&&!dragging){
-  if(Math.abs(yawVel)>.02){yaw+=yawVel*dt*60;yawVel*=.94}
-  else if(!reduceMotion)yaw+=dt*3.2; /* full circle ~112s */
-  yaw=((yaw%360)+360)%360;renderPano()}
+  if(Math.abs(panVel)>4){panX+=panVel*dt;panVel*=Math.pow(.12,dt);
+   if(panX<=-maxPan()||panX>=maxPan())panVel=0}
+  else if(!reduceMotion&&now>idleAt){
+   panX+=autoDir*dt*15; /* slow drift across the room */
+   if(panX>=maxPan()){panX=maxPan();autoDir=-1}
+   if(panX<=-maxPan()){panX=-maxPan();autoDir=1}}
+  renderPano()}
  requestAnimationFrame(panoLoop)}
 requestAnimationFrame(panoLoop);
 document.getElementById('prevRoom').addEventListener('click',e=>{e.stopPropagation();navigate(-1)});
@@ -388,16 +392,16 @@ function navigate(dir){
  if(next<0||next>playlist.length-1)return;
  lastNavAt=now;showRoom(next)}
 stage.addEventListener('pointerdown',e=>{if(dragging)return;
- activePointer=e.pointerId;sx=lx=e.clientX;sy=ly=e.clientY;dragging=true;moved=0;yawVel=0;
+ activePointer=e.pointerId;sx=lx=e.clientX;sy=ly=e.clientY;dragging=true;moved=0;panVel=0;idleAt=performance.now()+3500;
  if(!open)markFloor(e.clientY,e.clientX)});
 stage.addEventListener('pointermove',e=>{if(!open&&e.pointerType==='mouse')markFloor(e.clientY,e.clientX)});
 stage.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==activePointer)return;
  moved=Math.max(moved,Math.abs(e.clientX-sx),Math.abs(e.clientY-sy));
  if(open&&phase==='room'){
   const dx=e.clientX-lx,dy=e.clientY-ly;
-  yawVel=-dx*.28;yaw+=yawVel; /* drag left = turn right, grabbing the room */
-  pitch=Math.max(-46,Math.min(46,pitch+dy*.35));
-  yaw=((yaw%360)+360)%360;renderPano();
+  panX+=dx;panVel=dx*9; /* image follows the finger, clamped to its edges */
+  pitch=Math.max(-34,Math.min(34,pitch+dy*.3));
+  renderPano();
   if(moved>24)document.getElementById('panoHint').classList.add('faded')}
  lx=e.clientX;ly=e.clientY});
 stage.addEventListener('pointerup',e=>{if(!dragging||e.pointerId!==activePointer)return;
@@ -405,11 +409,12 @@ stage.addEventListener('pointerup',e=>{if(!dragging||e.pointerId!==activePointer
  const dx=e.clientX-sx,dy=e.clientY-sy;
  if(!open){if(moved<14)enter(e.clientY,e.clientX);return}
  if(phase==='layout')return;
- /* horizontal drag turns the 360 view now; rooms change via side
+ /* horizontal drag pans the single room photo; rooms change via side
     arrows/dots. Clear downward swipe still steps back to layout. */
- if(dy>130&&Math.abs(dx)<60){yawVel=0;if(hasLayout)showLayout();else exit()}});
+ idleAt=performance.now()+3500;
+ if(dy>130&&Math.abs(dx)<60){panVel=0;if(hasLayout)showLayout();else exit()}});
 stage.addEventListener('pointercancel',e=>{if(e.pointerId!==activePointer)return;
- dragging=false;activePointer=null;yawVel=0});
+ dragging=false;activePointer=null;panVel=0});
 addEventListener('keydown',e=>{if(e.repeat)return;
  if(e.key==='Escape'&&open)exit();
  if(open&&e.key==='ArrowRight')navigate(1);
